@@ -45,21 +45,41 @@ CFG = os.path.join(ROOT, "config")
 #
 # 排序规则：先按档位，档位内按实测延迟。**测不通的线路也保留**——
 # 我的网络 ≠ 电视盒子的网络（不同宽带/运营商），留着才能在盒子那边兜底。
+#
+# ★ 为什么 raw 直连排第一、jsDelivr 往后挪：
+#   jsDelivr 对分支的缓存是**按边缘节点**存的，purge 之后各节点刷新时间不一致，
+#   实测会出现同一地址在 29 源 / 40 源之间跳动 —— 盒子可能拉到旧版配置。
+#   raw.githubusercontent.com 的边缘缓存几十秒就过期，内容最新、最一致，
+#   所以内容线路优先走它，jsDelivr 作为「国内可访问性」的备份。
 GITHUB_TEMPLATES = [
-    ("jsDelivr·主站", 1, "https://cdn.jsdelivr.net/gh/{u}/{r}@{b}/{p}"),
-    ("jsDelivr·Fastly", 1, "https://fastly.jsdelivr.net/gh/{u}/{r}@{b}/{p}"),
-    ("jsDelivr·Gcore", 1, "https://gcore.jsdelivr.net/gh/{u}/{r}@{b}/{p}"),
-    ("jsDelivr·Cloudflare", 1, "https://testingcf.jsdelivr.net/gh/{u}/{r}@{b}/{p}"),
-    ("jsDelivr·国内CDN", 2, "https://jsd.onmicrosoft.cn/gh/{u}/{r}@{b}/{p}"),
-    ("GitHub代理·ghproxy", 3, "https://ghproxy.net/https://raw.githubusercontent.com/{u}/{r}/{b}/{p}"),
-    ("GitHub代理·gh-proxy", 3, "https://gh-proxy.com/https://raw.githubusercontent.com/{u}/{r}/{b}/{p}"),
-    ("GitHub·直连", 4, "https://raw.githubusercontent.com/{u}/{r}/{b}/{p}"),
+    ("GitHub·直连", 1, "https://raw.githubusercontent.com/{u}/{r}/{b}/{p}"),
+    ("GitHub代理·gh-proxy", 2, "https://gh-proxy.com/https://raw.githubusercontent.com/{u}/{r}/{b}/{p}"),
+    ("GitHub代理·ghproxy", 2, "https://ghproxy.net/https://raw.githubusercontent.com/{u}/{r}/{b}/{p}"),
+    ("jsDelivr·主站", 3, "https://cdn.jsdelivr.net/gh/{u}/{r}@{b}/{p}"),
+    ("jsDelivr·Fastly", 3, "https://fastly.jsdelivr.net/gh/{u}/{r}@{b}/{p}"),
+    ("jsDelivr·Gcore", 3, "https://gcore.jsdelivr.net/gh/{u}/{r}@{b}/{p}"),
+    ("jsDelivr·Cloudflare", 3, "https://testingcf.jsdelivr.net/gh/{u}/{r}@{b}/{p}"),
+    ("jsDelivr·国内CDN", 4, "https://jsd.onmicrosoft.cn/gh/{u}/{r}@{b}/{p}"),
 ]
 
 # Gitee 是国内原生平台，实测 raw 直链最快且最稳。
 GITEE_TEMPLATES = [
     ("Gitee·raw", 0, "https://gitee.com/{u}/{r}/raw/{b}/{p}"),
     ("Gitee·raw(备用分支)", 2, "https://gitee.com/{u}/{r}/raw/master/{p}"),
+]
+
+# 「入口」线路单独定义 —— 入口是**多仓配置自身**的地址，播放器只填这一条。
+# 它和内容线路的取舍正好相反：
+#   · 入口文件内容几乎不变（只有线路列表微调），所以要优先「国内一定能打开」
+#   · 内容文件（tvbox.json）每天变，所以要优先「拿到的是最新版」
+# 因此入口用 jsDelivr 家族（国内可访问性好），内容线路用 raw 直连优先。
+ENTRY_TEMPLATES = [
+    ("jsDelivr·主站", 0, "https://cdn.jsdelivr.net/gh/{u}/{r}@{b}/{p}"),
+    ("jsDelivr·Fastly", 1, "https://fastly.jsdelivr.net/gh/{u}/{r}@{b}/{p}"),
+    ("jsDelivr·Cloudflare", 1, "https://testingcf.jsdelivr.net/gh/{u}/{r}@{b}/{p}"),
+    ("jsDelivr·Gcore", 2, "https://gcore.jsdelivr.net/gh/{u}/{r}@{b}/{p}"),
+    ("GitHub·直连", 3, "https://raw.githubusercontent.com/{u}/{r}/{b}/{p}"),
+    ("GitHub代理·gh-proxy", 4, "https://gh-proxy.com/https://raw.githubusercontent.com/{u}/{r}/{b}/{p}"),
 ]
 
 
@@ -148,6 +168,19 @@ class Repo:
     def first(self, path=None):
         """这个后端的首选线路（最高优先级档）。"""
         lines = self.lines(path)
+        return min(lines, key=lambda x: x[2]) if lines else None
+
+    def entry_lines(self, path=None):
+        """入口线路（多仓配置自身的多条取用地址）。"""
+        path = path or self.path
+        return [
+            (label, tpl.format(u=self.user, r=self.name, b=self.branch, p=path), tier)
+            for label, tier, tpl in ENTRY_TEMPLATES
+        ]
+
+    def first_entry(self, path=None):
+        """首选入口地址。"""
+        lines = self.entry_lines(path)
         return min(lines, key=lambda x: x[2]) if lines else None
 
 
@@ -290,7 +323,7 @@ def build_meta(repos, multi_path="config/tvbox_multi_cn.json"):
     """
     entries = []
     for repo in repos:
-        for label, url, tier in repo.lines(multi_path):
+        for label, url, tier in repo.entry_lines(multi_path):
             entries.append(
                 {
                     "name": f"{repo.kind}·{label}",

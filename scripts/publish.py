@@ -183,6 +183,24 @@ def push_to(remote_name, url, branch, dry=False):
     return True
 
 
+def purge_cdn(repo_slug, branch="main"):
+    """推送后清掉 jsDelivr 缓存。
+
+    jsDelivr 对分支的缓存不主动失效，不清的话盒子里可能一直拿到上一版配置。
+    """
+    import urllib.request
+
+    ok = 0
+    for f in ("tvbox.json", "tvbox_top.json", "tvbox_multi.json", "tvbox_multi_cn.json"):
+        url = f"https://purge.jsdelivr.net/gh/{repo_slug}@{branch}/config/{f}"
+        try:
+            with urllib.request.urlopen(url, timeout=15) as r:
+                ok += 1 if r.status == 200 else 0
+        except Exception:  # noqa: BLE001
+            pass
+    print(f"  jsDelivr 缓存已清理（{ok}/4），CDN 生效约需 1-3 分钟")
+
+
 def gen_multi(repos):
     """生成多仓降级配置。返回 (线路数, 实测结果)。"""
     lines = all_lines(repos, path="config/tvbox.json")
@@ -293,6 +311,8 @@ def main():
             print("  ⚠️ 没有已推送成功的后端，本次无二次推送")
         elif second_ok:
             print("  ✅ 已推送")
+            for key, repo in pushed.items():
+                purge_cdn(repo.slug, opt["branch"])
 
     if not pushed:
         print()
@@ -309,7 +329,7 @@ def main():
     print("  【电视盒子填这一条】自动降级，第一条通的生效：")
     print()
     for repo in live_repos:
-        entry = repo.first("config/tvbox_multi_cn.json")
+        entry = repo.first_entry("config/tvbox_multi_cn.json")
         if entry:
             print(f"    {repo.kind:<8}→ {entry[1]}")
     print()
