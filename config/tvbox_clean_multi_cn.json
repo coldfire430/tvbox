@@ -1,12 +1,36 @@
 {
   "urls": [
     {
-      "name": "自建·无成人·全量",
-      "url": "./tvbox_clean.json"
+      "name": "github·GitHub·直连",
+      "url": "https://raw.githubusercontent.com/coldfire430/tvbox/main/config/tvbox_clean.json"
     },
     {
-      "name": "自建·无成人·精简",
-      "url": "./tvbox_clean_top.json"
+      "name": "github·GitHub代理·gh-proxy",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/coldfire430/tvbox/main/config/tvbox_clean.json"
+    },
+    {
+      "name": "github·GitHub代理·ghproxy",
+      "url": "https://ghproxy.net/https://raw.githubusercontent.com/coldfire430/tvbox/main/config/tvbox_clean.json"
+    },
+    {
+      "name": "github·jsDelivr·主站",
+      "url": "https://cdn.jsdelivr.net/gh/coldfire430/tvbox@main/config/tvbox_clean.json"
+    },
+    {
+      "name": "github·jsDelivr·Cloudflare",
+      "url": "https://testingcf.jsdelivr.net/gh/coldfire430/tvbox@main/config/tvbox_clean.json"
+    },
+    {
+      "name": "github·jsDelivr·Fastly",
+      "url": "https://fastly.jsdelivr.net/gh/coldfire430/tvbox@main/config/tvbox_clean.json"
+    },
+    {
+      "name": "github·jsDelivr·Gcore",
+      "url": "https://gcore.jsdelivr.net/gh/coldfire430/tvbox@main/config/tvbox_clean.json"
+    },
+    {
+      "name": "github·jsDelivr·国内CDN",
+      "url": "https://jsd.onmicrosoft.cn/gh/coldfire430/tvbox@main/config/tvbox_clean.json"
     }
   ]
 }
