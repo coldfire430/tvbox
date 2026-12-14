@@ -46,10 +46,6 @@
   ],
   "content_lines": [
     {
-      "name": "github·GitHub·直连",
-      "url": "https://raw.githubusercontent.com/coldfire430/tvbox/main/config/tvbox.json"
-    },
-    {
       "name": "github·GitHub代理·gh-proxy",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/coldfire430/tvbox/main/config/tvbox.json"
     },
@@ -72,6 +68,10 @@
     {
       "name": "github·jsDelivr·Gcore",
       "url": "https://gcore.jsdelivr.net/gh/coldfire430/tvbox@main/config/tvbox.json"
+    },
+    {
+      "name": "github·GitHub·直连",
+      "url": "https://raw.githubusercontent.com/coldfire430/tvbox/main/config/tvbox.json"
     },
     {
       "name": "github·jsDelivr·国内CDN",
