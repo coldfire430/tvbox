@@ -34,7 +34,14 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from mirror import Repo, all_lines, probe_all, write_meta, write_multi  # noqa: E402
+from mirror import (  # noqa: E402
+    Repo,
+    all_lines,
+    probe_all,
+    set_ref_counts,
+    write_meta,
+    write_multi,
+)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CFG = os.path.join(ROOT, "config")
@@ -227,7 +234,6 @@ def gen_multi(repos):
         mark = "✅" if ok else "❌"
         cost = f"{ms}ms" if ms is not None else "-"
         print(f"    {mark} 档{tier} {cost:<9}{label:<30}{note}")
-
     out = os.path.join(CFG, "tvbox_multi_cn.json")
     obj = write_multi(out, lines, probe=rows, keep_all=True)
     print()
@@ -336,6 +342,12 @@ def main():
         if key in pushed:
             live_repos.append(pushed[key])
     live_repos += [r for r in repos if r not in live_repos]
+
+    # 告诉线路探测器「当前版本各有多少站」，
+    # 它才能认出哪些 CDN 边缘节点还在吐旧版缓存（29 源 vs 51 源）。
+    refs = set_ref_counts()
+    print(f"  当前版本基准：{refs}")
+
     alive, _rows = gen_multi(live_repos)
     clean_alive = gen_multi_clean(live_repos)
 

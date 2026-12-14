@@ -208,6 +208,45 @@ def all_lines(repos, path=None):
 # --------------------------------------------------------------------------
 # 实测
 # --------------------------------------------------------------------------
+
+# 各单仓文件的「期望站点数」，用来识别 CDN 的旧版缓存。
+#
+# 为什么需要：jsDelivr 对分支的缓存是**按边缘节点**存的，
+# purge 只清主站，Fastly / Cloudflare / Gcore / 国内CDN 四个节点
+# 实测还会继续吐上一版配置（29 源 vs 当前的 51 源）。
+# 这类旧版线路照样 HTTP 200、也照样是合法 TVBox 配置，
+# 光看「通不通」分不出来 —— 只能比内容。
+_REF_COUNTS = {}
+
+
+def set_ref_counts(mapping=None):
+    """
+    设置各文件的期望站点数。传 None 则自动从本地 config/ 读取。
+    """
+    global _REF_COUNTS
+    if mapping is None:
+        mapping = {}
+        for fn in (
+            "tvbox.json",
+            "tvbox_top.json",
+            "tvbox_clean.json",
+            "tvbox_clean_top.json",
+        ):
+            p = os.path.join(CFG, fn)
+            if not os.path.exists(p):
+                continue
+            try:
+                with open(p, "r", encoding="utf-8") as fh:
+                    obj = json.load(fh)
+                n = len(obj.get("sites") or [])
+                if n:
+                    mapping[fn] = n
+            except Exception:  # noqa: BLE001
+                pass
+    _REF_COUNTS = dict(mapping)
+    return _REF_COUNTS
+
+
 def probe_line(args):
     """
     探测一条线路。返回 (显示名, URL, 档位, 是否可用, 延迟ms, 备注)。
@@ -257,13 +296,26 @@ def probe_line(args):
     sites = obj.get("sites")
     if not isinstance(sites, list) or not sites:
         return label, url, tier, False, ms, "没有 sites"
+
+    # 新鲜度检查：站点数比本地当前版本少 → 这是 CDN 的旧版缓存
+    fn = url.rsplit("/", 1)[-1].split("?")[0].split("#")[0]
+    ref = _REF_COUNTS.get(fn)
+    if ref and len(sites) < ref:
+        return label, url, tier, True, ms, f"{len(sites)} 源（旧版，应为 {ref}）"
     return label, url, tier, True, ms, f"{len(sites)} 源"
 
 
 def probe_all(lines, workers=8, require_tvbox=True):
     """
     并发实测所有线路。
-    返回 [(显示名, URL, 档位, 是否可用, 延迟ms, 备注), ...]，按 档位→延迟 排序。
+
+    返回 [(显示名, URL, 档位, 是否可用, 延迟ms, 备注), ...]，排序规则：
+      · 先看档位（可靠性）
+      · 同档位里，**新版优先于旧版**（CDN 边缘节点缓存不一致，实测
+        Fastly/Cloudflare/Gcore 还会吐上一版配置）
+      · 再看是否可用、延迟
+    旧版线路的档位在排序时**上调一级**，等于「降半档」——
+    不至于掉到最后（那会牺牲可靠性），但同档位里一定排在新版后面。
     """
     items = [(l, u, t, require_tvbox) for l, u, t in lines]
     results = parallel_map(probe_line, items, workers=workers)
@@ -273,7 +325,17 @@ def probe_all(lines, workers=8, require_tvbox=True):
             rows.append((line[0], line[1], line[2], False, None, str(err)[:60] if err else "异常"))
         else:
             rows.append(res)
-    rows.sort(key=lambda r: (r[2], not r[3], r[4] if r[4] is not None else 999999))
+
+    def sort_key(r):
+        stale = "旧版" in (r[5] or "")
+        try:
+            tier = int(r[2])
+        except (TypeError, ValueError):
+            tier = 99
+        eff_tier = tier + (1 if stale else 0)
+        return (eff_tier, not r[3], r[4] if r[4] is not None else 999999)
+
+    rows.sort(key=sort_key)
     return rows
 
 
