@@ -316,6 +316,10 @@ def probe_all(lines, workers=8, require_tvbox=True):
       · 再看是否可用、延迟
     旧版线路的档位在排序时**上调一级**，等于「降半档」——
     不至于掉到最后（那会牺牲可靠性），但同档位里一定排在新版后面。
+
+    探测失败的线路则整体沉底（档位 +3）。理由：
+    本机连不上不代表盒子连不上（不同宽带、不同运营商），
+    所以**不能删**，但也没必要让盒子每次刷新都先等它超时 20 秒。
     """
     items = [(l, u, t, require_tvbox) for l, u, t in lines]
     results = parallel_map(probe_line, items, workers=workers)
@@ -332,8 +336,8 @@ def probe_all(lines, workers=8, require_tvbox=True):
             tier = int(r[2])
         except (TypeError, ValueError):
             tier = 99
-        eff_tier = tier + (1 if stale else 0)
-        return (eff_tier, not r[3], r[4] if r[4] is not None else 999999)
+        eff_tier = tier + (1 if stale else 0) + (3 if not r[3] else 0)
+        return (eff_tier, r[4] if r[4] is not None else 999999)
 
     rows.sort(key=sort_key)
     return rows
