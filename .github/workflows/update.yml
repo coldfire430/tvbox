@@ -34,7 +34,8 @@ jobs:
 
       - name: 保存基线（用于劣化熔断）
         run: |
-          cp config/tvbox.json /tmp/tvbox_prev.json 2>/dev/null || echo '{}' > /tmp/tvbox_prev.json
+          cp config/tvbox.json /tmp/prev_tvbox.json 2>/dev/null || echo '{}' > /tmp/prev_tvbox.json
+          cp config/tvbox_top.json /tmp/prev_top.json 2>/dev/null || echo '{}' > /tmp/prev_top.json
 
       - name: 收集候选源
         run: python scripts/harvest.py
@@ -84,41 +85,55 @@ jobs:
       - name: 校验产物
         run: |
           python - <<'PY'
-          import json, sys
-          prev = json.load(open("/tmp/tvbox_prev.json", encoding="utf-8"))
-          prev_n = len(prev.get("sites") or [])
-          for f in ("config/tvbox.json", "config/tvbox_top.json"):
+          import json, os, sys
+          # 每个文件跟**自己的**基线比：tvbox_top.json 是精简版，站数天然少于全量，
+          # 拿全量的站数当它的基准会误判成劣化。
+          baselines = {
+              "config/tvbox.json": "/tmp/prev_tvbox.json",
+              "config/tvbox_top.json": "/tmp/prev_top.json",
+          }
+          melted = False
+          for f, bp in baselines.items():
               d = json.load(open(f, encoding="utf-8"))
               sites = d.get("sites") or []
+              prev = json.load(open(bp, encoding="utf-8")) if os.path.exists(bp) else {}
+              prev_n = len(prev.get("sites") or [])
               if len(sites) < 3:
-                  print(f"熔断：{f} 只有 {len(sites)} 个站，放弃提交")
+                  print(f"::error::熔断：{f} 只有 {len(sites)} 个站，放弃提交")
                   sys.exit(1)
-              # 劣化熔断：GitHub 的 runner 在境外，国内源常常探活不到。
-              # 宁可这一轮什么都不改，也不能用一份残缺的配置覆盖线上可用版本。
+              # 劣化熔断：这轮探活结果明显不如现网时，宁可不动，也不能用残缺配置覆盖线上
               if prev_n and len(sites) < prev_n * 0.7:
-                  print(f"熔断：{f} 只有 {len(sites)} 个站，低于现网 {prev_n} 站的 70%，放弃提交")
-                  sys.exit(1)
+                  print(f"::warning::熔断：{f} 只有 {len(sites)} 个站，低于现网 {prev_n} 站的 70%，本轮不提交")
+                  melted = True
+                  continue
               # 每个源必须有可用的 api
               bad = [s for s in sites if not (s.get("api") or "").startswith("http")]
               if bad:
-                  print(f"熔断：{f} 有 {len(bad)} 个源缺少 api")
+                  print(f"::error::熔断：{f} 有 {len(bad)} 个源缺少 api")
                   sys.exit(1)
               print(f"{f}: {len(sites)} 站 / {len(d.get('lives') or [])} 直播")
           # 多仓配置自检
           m = json.load(open("config/tvbox_multi_cn.json", encoding="utf-8"))
           urls = m.get("urls") or []
           if len(urls) < 2:
-              print(f"熔断：多仓配置只有 {len(urls)} 条线路")
+              print(f"::error::熔断：多仓配置只有 {len(urls)} 条线路")
               sys.exit(1)
           bad = [u for u in urls if not (u.get("url") or "").startswith("http")]
           if bad:
-              print(f"熔断：多仓配置有 {len(bad)} 条非法地址")
+              print(f"::error::熔断：多仓配置有 {len(bad)} 条非法地址")
               sys.exit(1)
           print(f"多仓配置: {len(urls)} 条线路")
+          if melted:
+              print("::warning::本轮结果劣于现网，已跳过提交（线上配置保持不变）")
+              open("/tmp/meltdown", "w").write("1")
           PY
 
       - name: 提交
         run: |
+          if [ -f /tmp/meltdown ]; then
+            echo "本轮结果劣于现网，跳过提交（线上配置保持不变）"
+            exit 0
+          fi
           git config user.name  "tvbox-bot"
           git config user.email "tvbox-bot@users.noreply.github.com"
           git add config/
