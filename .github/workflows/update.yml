@@ -32,6 +32,10 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: 保存基线（用于劣化熔断）
+        run: |
+          cp config/tvbox.json /tmp/tvbox_prev.json 2>/dev/null || echo '{}' > /tmp/tvbox_prev.json
+
       - name: 收集候选源
         run: python scripts/harvest.py
 
@@ -81,11 +85,18 @@ jobs:
         run: |
           python - <<'PY'
           import json, sys
+          prev = json.load(open("/tmp/tvbox_prev.json", encoding="utf-8"))
+          prev_n = len(prev.get("sites") or [])
           for f in ("config/tvbox.json", "config/tvbox_top.json"):
               d = json.load(open(f, encoding="utf-8"))
               sites = d.get("sites") or []
               if len(sites) < 3:
                   print(f"熔断：{f} 只有 {len(sites)} 个站，放弃提交")
+                  sys.exit(1)
+              # 劣化熔断：GitHub 的 runner 在境外，国内源常常探活不到。
+              # 宁可这一轮什么都不改，也不能用一份残缺的配置覆盖线上可用版本。
+              if prev_n and len(sites) < prev_n * 0.7:
+                  print(f"熔断：{f} 只有 {len(sites)} 个站，低于现网 {prev_n} 站的 70%，放弃提交")
                   sys.exit(1)
               # 每个源必须有可用的 api
               bad = [s for s in sites if not (s.get("api") or "").startswith("http")]
@@ -119,13 +130,17 @@ jobs:
           fi
 
       - name: 同步到 Gitee（可选，需配置 secrets）
-        if: ${{ secrets.GITEE_REPO != '' && secrets.GITEE_TOKEN != '' }}
         env:
           GITEE_USER: ${{ secrets.GITEE_USER }}
           GITEE_REPO: ${{ secrets.GITEE_REPO }}
           GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
         run: |
-          [ -z "$GITEE_USER" ] && GITEE_USER="${GITEE_REPO%%/*}"
+          # 注意：step 级 if: 里不允许引用 secrets 上下文，必须在脚本内判断
+          if [ -z "${GITEE_REPO}" ] || [ -z "${GITEE_TOKEN}" ]; then
+            echo "未配置 GITEE_REPO / GITEE_TOKEN，跳过同步到 Gitee"
+            exit 0
+          fi
+          GITEE_USER="${GITEE_USER:-${GITEE_REPO%%/*}}"
           git remote remove gitee 2>/dev/null || true
           git remote add gitee "https://${GITEE_USER}:${GITEE_TOKEN}@gitee.com/${GITEE_REPO}.git"
           git push gitee "HEAD:refs/heads/main" --force
