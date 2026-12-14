@@ -393,11 +393,31 @@ def main():
                 print(f"    {repo.kind:<8}→ {entry[1]}")
         print()
     print("  【备选·单仓直连】")
+    # 实测每个单仓直链，被平台拦截的（451）直接标出来，
+    # 别让用户填了才发现打不开 —— Gitee 对含采集 API 的普通版就是 451。
+    singles = []
     for repo in live_repos:
-        print(f"    全量 {repo.first('config/tvbox.json')[1]}")
-        print(f"    精简 {repo.first('config/tvbox_top.json')[1]}")
-        if clean_alive:
-            print(f"    无成人 {repo.first('config/tvbox_clean.json')[1]}")
+        for path, label in (
+            ("config/tvbox.json", "全量"),
+            ("config/tvbox_top.json", "精简"),
+            ("config/tvbox_clean.json", "无成人"),
+        ):
+            if not clean_alive and "clean" in path:
+                continue
+            ent = repo.first(path)
+            if ent:
+                singles.append((repo.kind, label, ent[1], path))
+    rows = probe_all([(f"{k}·{lb}", u, 0) for k, lb, u, _p in singles])
+    # probe_all 会按「档位→延迟」重排，返回顺序和输入对不上，
+    # 必须按 URL 对齐，不能按下标 zip。
+    by_url = {r[1]: r for r in rows}
+    for k, lb, u, _p in singles:
+        row = by_url.get(u)
+        ok = bool(row and row[3])
+        note = (row[5] if row else "未测")
+        mark = "✅" if ok else "❌"
+        tail = "" if ok else f"   ← {note}"
+        print(f"    {mark} {k}·{lb:<4} {u}{tail}")
     print()
     print(f"  共 {alive} 条内容线路参与降级。")
     if any(r.kind == "gitee" for r in live_repos):

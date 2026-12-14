@@ -123,6 +123,13 @@ python scripts/verify_clean.py 4               # 对着成品再复检一遍
 盒子订阅地址和普通版**分开填**，别混：
 
 ```
+普通版   https://gitee.com/fanxy430/tvbox/raw/main/config/tvbox_multi_cn.json
+无成人版 https://gitee.com/fanxy430/tvbox/raw/main/config/tvbox_clean_multi_cn.json
+```
+
+两条都走 Gitee（国内最稳），备份走 GitHub/jsDelivr：
+
+```
 普通版   https://cdn.jsdelivr.net/gh/coldfire430/tvbox@main/config/tvbox_multi_cn.json
 无成人版 https://cdn.jsdelivr.net/gh/coldfire430/tvbox@main/config/tvbox_clean_multi_cn.json
 ```
@@ -240,6 +247,30 @@ python scripts/publish.py \
 
 **GitHub 内容本身可以完整绕过去**——墙的是 `github.com` 的网页，
 不是 jsDelivr / Gitee 这些 CDN 节点。
+
+### Gitee 的内容审核：普通版被拦，干净版放行
+
+Gitee 有内容审核，而且**按文件判**。实测同一个仓库里的文件：
+
+| 文件 | Gitee 状态 | 原因 |
+|---|---|---|
+| `tvbox.json`（普通版全量） | **451 拦截** | 里面是 51 个采集 API，其中含成人站地址 |
+| `tvbox_top.json`（普通版精简） | **451 拦截** | 同上 |
+| `tvbox_multi_cn.json`（普通版多仓入口） | 200 | 只含线路地址，不含采集 API |
+| `tvbox_clean*.json`（无成人版全部） | **200 正常** | 只有 11 个正经影视站 |
+
+所以最终是**各取所需**：
+
+- 普通版只能走 GitHub + jsDelivr + 代理（`build_multi` 会自动剔除 451 线路）
+- **无成人版的国内主线直接用 Gitee** —— 审核能过，且 Gitee raw 实测 0.68s，是最快的线路
+
+> 一个坑：Gitee 审核是**异步**的。刚 push 上去的几分钟内 raw 返回 404（还没扫完），
+> 扫完放行后才变 200。碰到 404 别急着判死刑，等一两分钟再试。
+>
+> 另一个坑：入口地址模板必须**按平台区分**。Gitee 仓库如果套用 GitHub 的
+> jsDelivr 模板，会生成 `cdn.jsdelivr.net/gh/<Gitee用户名>/…` 这种
+> 根本不存在的 GitHub 仓库地址 —— 填进盒子必然 404。
+> `mirror.py` 里因此拆出了 `GITEE_ENTRY_TEMPLATES`。
 
 ### 怎么实现自动降级
 
