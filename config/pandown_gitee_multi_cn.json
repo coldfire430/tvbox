@@ -1,0 +1,28 @@
+{
+  "urls": [
+    {
+      "name": "Gitee·pandown自包含(jar也在Gitee)",
+      "url": "https://gitee.com/fanxy430/tvbox/raw/main/config/pandown_gitee.json"
+    },
+    {
+      "name": "Gitee·pandown正文",
+      "url": "https://gitee.com/fanxy430/tvbox/raw/main/config/pandown.json"
+    },
+    {
+      "name": "Gitee·pandown多线路",
+      "url": "https://gitee.com/fanxy430/tvbox/raw/main/config/pandown_multi_cn.json"
+    },
+    {
+      "name": "pandown·自建中转(主)",
+      "url": "https://tvbox-live-38229.app.workbuddy.host/pandown.json?sharecode=ZUIWBWEH4N"
+    },
+    {
+      "name": "pandown·jsDelivr副本",
+      "url": "https://cdn.jsdelivr.net/gh/coldfire430/tvbox@main/config/pandown.json"
+    },
+    {
+      "name": "pandown·GitHub独立版(jar走gh-proxy)",
+      "url": "https://cdn.jsdelivr.net/gh/coldfire430/tvbox@main/config/pandown_github.json"
+    }
+  ]
+}
