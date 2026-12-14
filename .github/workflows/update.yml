@@ -1,0 +1,140 @@
+name: Update TVBox config
+
+on:
+  schedule:
+    # 每天北京时间 05:30（UTC 21:30）
+    - cron: "30 21 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - ".github/workflows/update.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tvbox-update
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # 需要完整历史，否则往 Gitee 推送时会报 shallow update not allowed
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 收集候选源
+        run: python scripts/harvest.py
+
+      - name: 接口探活
+        run: python scripts/probe.py
+
+      - name: 可播性验证
+        run: python scripts/playtest.py
+
+      - name: 站点取名
+        run: python scripts/fetch_names.py
+
+      - name: 生成配置
+        run: python scripts/build.py
+
+      - name: 生成多仓降级配置（国内线路自动切换）
+        env:
+          REPO: ${{ github.repository }}
+          GITEE_REPO: ${{ secrets.GITEE_REPO }}
+        run: |
+          python - <<'PY'
+          import os, sys
+          sys.path.insert(0, "scripts")
+          from mirror import Repo, all_lines, probe_all, write_multi, write_meta
+
+          repos = []
+          gh = Repo.parse("github:" + os.environ["REPO"], path="config/tvbox.json")
+          if gh:
+              repos.append(gh)
+          # 如果配置了 Gitee，也纳入线路池（Gitee 在国内最稳，排最前）
+          ge_spec = (os.environ.get("GITEE_REPO") or "").strip()
+          if ge_spec:
+              ge = Repo.parse("gitee:" + ge_spec, path="config/tvbox.json")
+              if ge:
+                  repos.insert(0, ge)
+
+          lines = all_lines(repos, path="config/tvbox.json")
+          rows = probe_all(lines, require_tvbox=True)
+          for label, url, tier, ok, ms, note in rows:
+              print(f"  {'OK' if ok else '--'} 档{tier} {label:<28}{note}")
+          write_multi("config/tvbox_multi_cn.json", lines, probe=rows, keep_all=True)
+          write_meta("config/订阅地址.json", repos)
+          print("多仓降级配置已生成")
+          PY
+
+      - name: 校验产物
+        run: |
+          python - <<'PY'
+          import json, sys
+          for f in ("config/tvbox.json", "config/tvbox_top.json"):
+              d = json.load(open(f, encoding="utf-8"))
+              sites = d.get("sites") or []
+              if len(sites) < 3:
+                  print(f"熔断：{f} 只有 {len(sites)} 个站，放弃提交")
+                  sys.exit(1)
+              # 每个源必须有可用的 api
+              bad = [s for s in sites if not (s.get("api") or "").startswith("http")]
+              if bad:
+                  print(f"熔断：{f} 有 {len(bad)} 个源缺少 api")
+                  sys.exit(1)
+              print(f"{f}: {len(sites)} 站 / {len(d.get('lives') or [])} 直播")
+          # 多仓配置自检
+          m = json.load(open("config/tvbox_multi_cn.json", encoding="utf-8"))
+          urls = m.get("urls") or []
+          if len(urls) < 2:
+              print(f"熔断：多仓配置只有 {len(urls)} 条线路")
+              sys.exit(1)
+          bad = [u for u in urls if not (u.get("url") or "").startswith("http")]
+          if bad:
+              print(f"熔断：多仓配置有 {len(bad)} 条非法地址")
+              sys.exit(1)
+          print(f"多仓配置: {len(urls)} 条线路")
+          PY
+
+      - name: 提交
+        run: |
+          git config user.name  "tvbox-bot"
+          git config user.email "tvbox-bot@users.noreply.github.com"
+          git add config/
+          if git diff --staged --quiet; then
+            echo "无变化，跳过提交"
+          else
+            git commit -m "chore: 更新 TVBox 配置 $(date +%Y-%m-%d)"
+            git push
+          fi
+
+      - name: 同步到 Gitee（可选，需配置 secrets）
+        if: ${{ secrets.GITEE_REPO != '' && secrets.GITEE_TOKEN != '' }}
+        env:
+          GITEE_USER: ${{ secrets.GITEE_USER }}
+          GITEE_REPO: ${{ secrets.GITEE_REPO }}
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+        run: |
+          [ -z "$GITEE_USER" ] && GITEE_USER="${GITEE_REPO%%/*}"
+          git remote remove gitee 2>/dev/null || true
+          git remote add gitee "https://${GITEE_USER}:${GITEE_TOKEN}@gitee.com/${GITEE_REPO}.git"
+          git push gitee "HEAD:refs/heads/main" --force
+          git remote remove gitee
+          echo "已同步到 Gitee"
+
+      - name: 清理 jsDelivr 缓存
+        continue-on-error: true
+        run: |
+          for f in tvbox.json tvbox_top.json tvbox_multi.json tvbox_multi_cn.json; do
+            curl -s "https://purge.jsdelivr.net/gh/${{ github.repository }}@main/config/$f" || true
+          done

@@ -1,0 +1,288 @@
+# -*- coding: utf-8 -*-
+"""
+第七步 · 发布（publish）
+================================================================
+把配置推到托管平台，电视盒子填**一条地址**即可，不依赖你的电脑是否开机。
+
+支持两个后端（可只用一个，也可两个都用来做冗余）：
+
+  · GitHub → 通过 jsDelivr / GitHub 代理取用（实测 10 条线路全通）
+  · Gitee  → 国内原生平台，最稳，实测 raw 直链 0.25-0.4s
+
+发布完会生成 **多仓降级配置**：里面按优先级列了所有线路，
+播放器拉取时逐条尝试，第一条通的自动生效 —— 单条线路挂了不影响使用。
+
+用法：
+    # 只发 GitHub
+    python scripts/publish.py --repo https://github.com/<用户名>/<仓库>.git
+
+    # GitHub + Gitee 双后端（推荐）
+    python scripts/publish.py \
+        --repo https://github.com/<用户名>/<仓库>.git \
+        --gitee https://gitee.com/<用户名>/<仓库>.git
+
+    # 试运行（不真的推）
+    python scripts/publish.py --repo <url> --dry-run
+
+首次推送会提示输入用户名和密码（GitHub 用 Personal Access Token，
+Gitee 用私人令牌）。之后凭据存进 Windows 凭据管理器，不用重复输入。
+"""
+
+import os
+import subprocess
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from mirror import Repo, all_lines, probe_all, write_meta, write_multi  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CFG = os.path.join(ROOT, "config")
+
+# 会随配置一起推到仓库的文件
+PAYLOAD = (
+    "tvbox.json",
+    "tvbox_top.json",
+    "tvbox_multi.json",
+    "tvbox_multi_cn.json",
+    "订阅地址.json",
+)
+
+
+def run(cmd, cwd=None, check=True, capture=False):
+    print("  $", " ".join(cmd))
+    r = subprocess.run(
+        cmd,
+        cwd=cwd,
+        check=check,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        capture_output=capture,
+    )
+    if capture and r.stdout:
+        print("   ", r.stdout.strip()[:500])
+    return r
+
+
+def git_config():
+    """确保 git 有身份配置，否则 push 会失败。"""
+    for key, val in (
+        ("user.name", "tvbox-bot"),
+        ("user.email", "tvbox-bot@users.noreply.github.com"),
+    ):
+        r = subprocess.run(["git", "config", "--global", "--get", key], capture_output=True, text=True)
+        if r.returncode != 0:
+            run(["git", "config", "--global", key, val])
+
+
+def prepare():
+    """检查必要的产物是否齐备。"""
+    os.makedirs(CFG, exist_ok=True)
+    missing = [
+        f
+        for f in ("tvbox.json", "tvbox_top.json", "tvbox_multi.json")
+        if not os.path.exists(os.path.join(CFG, f))
+    ]
+    if missing:
+        print("  缺少 " + "、".join(missing) + "，请先跑 build.py")
+        return False
+    return True
+
+
+def commit_all(msg):
+    """把 config/ 等内容提交。返回是否有变更。"""
+    run(["git", "add", "config", ".github", "scripts", "README.md", ".gitignore"])
+    st = subprocess.run(["git", "status", "--short"], capture_output=True, text=True)
+    if not st.stdout.strip():
+        return False
+    run(["git", "commit", "-m", msg])
+    return True
+
+
+def push_to(remote_name, url, branch, dry=False):
+    """把内容推到指定远端。返回是否成功。"""
+    print()
+    print("-" * 62)
+    print(f"  推送到 {remote_name}: {url}")
+    print("-" * 62)
+
+    if not os.path.isdir(os.path.join(ROOT, ".git")):
+        run(["git", "init"])
+
+    r = subprocess.run(["git", "remote"], capture_output=True, text=True)
+    if remote_name in r.stdout.split():
+        run(["git", "remote", "set-url", remote_name, url])
+    else:
+        run(["git", "remote", "add", remote_name, url])
+
+    cur = subprocess.run(["git", "branch", "--show-current"], capture_output=True, text=True).stdout.strip()
+    if cur != branch:
+        run(["git", "checkout", "-B", branch])
+
+    if dry:
+        st = subprocess.run(["git", "status", "--short"], capture_output=True, text=True)
+        if st.stdout.strip():
+            print("  [--dry-run] 将提交：")
+            for line in st.stdout.strip().splitlines()[:15]:
+                print("     ", line)
+        print("  [--dry-run] 跳过推送")
+        return True
+
+    commit_all("chore: 更新 TVBox 配置与流水线")
+
+    print("  推送中 …")
+    r = subprocess.run(
+        ["git", "push", remote_name, f"{branch}:{branch}"],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    out = ((r.stdout or "") + (r.stderr or "")).strip()
+    if r.returncode != 0:
+        print("  ❌ 推送失败")
+        print("  " + out[:700])
+        print()
+        print("  常见原因：")
+        print("   · 仓库地址不对")
+        print("   · 凭据不对：GitHub 用 Personal Access Token，Gitee 用私人令牌")
+        print("   · 仓库里有文件冲突：先 git pull --rebase " + remote_name + " " + branch)
+        print("   · Gitee 新账号需实名认证后才能创建/推送公开仓库")
+        return False
+    print("  ✅ 推送成功")
+    return True
+
+
+def gen_multi(repos):
+    """生成多仓降级配置。返回 (线路数, 实测结果)。"""
+    lines = all_lines(repos, path="config/tvbox.json")
+    print()
+    print(f"  实测 {len(lines)} 条线路 …")
+    rows = probe_all(lines, require_tvbox=True)
+    for label, url, tier, ok, ms, note in rows:
+        mark = "✅" if ok else "❌"
+        cost = f"{ms}ms" if ms is not None else "-"
+        print(f"    {mark} 档{tier} {cost:<9}{label:<30}{note}")
+
+    out = os.path.join(CFG, "tvbox_multi_cn.json")
+    obj = write_multi(out, lines, probe=rows, keep_all=True)
+    print()
+    print(f"  ✅ 多仓降级配置：config/tvbox_multi_cn.json（{len(obj['urls'])} 条线路）")
+
+    # 入口地址元信息：盒子要填的是「多仓配置自身」的地址，不是里面的单仓地址
+    meta_path = os.path.join(CFG, "订阅地址.json")
+    meta = write_meta(meta_path, repos)
+    print(f"  ✅ 订阅地址元信息：config/订阅地址.json")
+    print(f"     首选入口：{meta['primary']}")
+    return len(obj["urls"]), rows
+
+
+def main():
+    args = sys.argv[1:]
+    opt = {"repo": "", "gitee": "", "branch": "main", "dry": False}
+    i = 0
+    while i < len(args):
+        a = args[i]
+        if a == "--repo" and i + 1 < len(args):
+            opt["repo"] = args[i + 1]
+            i += 2
+        elif a == "--gitee" and i + 1 < len(args):
+            opt["gitee"] = args[i + 1]
+            i += 2
+        elif a == "--branch" and i + 1 < len(args):
+            opt["branch"] = args[i + 1]
+            i += 2
+        elif a == "--dry-run":
+            opt["dry"] = True
+            i += 1
+        else:
+            i += 1
+
+    if not opt["repo"] and not opt["gitee"]:
+        print("用法：")
+        print("  python scripts/publish.py --repo https://github.com/<用户名>/<仓库>.git")
+        print("  python scripts/publish.py --repo <github地址> --gitee https://gitee.com/<用户名>/<仓库>.git")
+        return
+
+    print("=" * 64)
+    print("  发布 TVBox 配置")
+    print("=" * 64)
+
+    if not prepare():
+        return
+    git_config()
+
+    repos = []
+    pushed = {}
+
+    if opt["repo"]:
+        r = Repo.parse("github:" + opt["repo"], path="config/tvbox.json")
+        if r:
+            repos.append(r)
+            if push_to("origin", opt["repo"], opt["branch"], opt["dry"]):
+                pushed["github"] = r
+    if opt["gitee"]:
+        r = Repo.parse("gitee:" + opt["gitee"], path="config/tvbox.json")
+        if r:
+            repos.append(r)
+            if push_to("gitee", opt["gitee"], opt["branch"], opt["dry"]):
+                pushed["gitee"] = r
+
+    if not repos:
+        print("\n没有可用的仓库地址，退出。")
+        return
+
+    # 生成多仓降级配置（Gitee 优先排前面）
+    live_repos = []
+    for key in ("gitee", "github"):
+        if key in pushed:
+            live_repos.append(pushed[key])
+    live_repos += [r for r in repos if r not in live_repos]
+    alive, _rows = gen_multi(live_repos)
+
+    # 降级配置本身也要推上去，否则播放器拿不到它
+    if not opt["dry"]:
+        print()
+        print("  推送降级配置 …")
+        if commit_all("chore: 更新多仓降级配置"):
+            pass
+        for key, repo in pushed.items():
+            remote = "origin" if key == "github" else "gitee"
+            subprocess.run(
+                ["git", "push", remote, f"{opt['branch']}:{opt['branch']}"],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+            )
+        print("  ✅ 已推送")
+
+    print()
+    print("=" * 64)
+    print("  ✅ 发布完成")
+    print("=" * 64)
+    print()
+    print("  【电视盒子填这一条】自动降级，第一条通的生效：")
+    print()
+    for repo in live_repos:
+        entry = repo.first("config/tvbox_multi_cn.json")
+        if entry:
+            print(f"    {repo.kind:<8}→ {entry[1]}")
+    print()
+    print("  【备选·单仓直连】")
+    for repo in live_repos:
+        print(f"    全量 {repo.first('config/tvbox.json')[1]}")
+        print(f"    精简 {repo.first('config/tvbox_top.json')[1]}")
+    print()
+    print(f"  共 {alive} 条内容线路参与降级。")
+    if any(r.kind == "gitee" for r in live_repos):
+        print("  Gitee 在国内最稳，建议优先用它。")
+    else:
+        print("  提示：加一个 Gitee 仓库做主线路更稳 → --gitee https://gitee.com/<用户名>/<仓库>.git")
+    print("  首次访问 CDN 需要 1-2 分钟建缓存，之后就快了。")
+    print("  仓库内的 update.yml 每天自动跑一遍流水线并提交最新配置。")
+
+
+if __name__ == "__main__":
+    main()

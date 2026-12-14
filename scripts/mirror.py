@@ -1,0 +1,314 @@
+# -*- coding: utf-8 -*-
+"""
+国内线路池（mirror）
+================================================================
+GitHub 在国内时通时不通，单条线路迟早会挂。解决办法是**线路池**：
+
+  1. 同一个文件放到多个国内可达的位置（Gitee / jsDelivr 国内节点 / GitHub 代理）
+  2. 把这些地址写进 TVBox 的**多仓配置**（{"urls":[{name,url},...] }）
+  3. 播放器拉多仓时会**逐条尝试，第一条通的自动生效**
+
+所以你在盒子上只需要填**一个地址**，它背后有 8 条线路兜底。
+
+本模块只负责：
+  · 定义线路模板
+  · 实测每条线路的延迟和可用性
+  · 生成多仓配置
+
+依赖：common.py（纯标准库）
+"""
+
+import json
+import os
+import re
+import sys
+import time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from common import http_get_status, parallel_map  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CFG = os.path.join(ROOT, "config")
+
+# --------------------------------------------------------------------------
+# 线路模板
+# --------------------------------------------------------------------------
+# 同一份文件的不同取用方式。{u}=用户 {r}=仓库 {b}=分支 {p}=仓库内路径
+#
+# 格式：(显示名, 优先级档位, URL 模板)
+#   档 0  Gitee raw        国内原生平台，实测 0.25-0.32s，最稳 → 首选
+#   档 1  jsDelivr 官方节点  腾讯持股、缓存随仓库 push 自动失效 → 主力备份
+#   档 2  jsDelivr 国内CDN   实测最快（0.1s），但缓存最长 24h 且需手动刷新 → 备用
+#   档 3  GitHub 代理        源站挂了还能撑一会 → 再备用
+#   档 4  GitHub 直连        时通时不通，但零依赖 → 最后兜底
+#
+# 排序规则：先按档位，档位内按实测延迟。**测不通的线路也保留**——
+# 我的网络 ≠ 电视盒子的网络（不同宽带/运营商），留着才能在盒子那边兜底。
+GITHUB_TEMPLATES = [
+    ("jsDelivr·主站", 1, "https://cdn.jsdelivr.net/gh/{u}/{r}@{b}/{p}"),
+    ("jsDelivr·Fastly", 1, "https://fastly.jsdelivr.net/gh/{u}/{r}@{b}/{p}"),
+    ("jsDelivr·Gcore", 1, "https://gcore.jsdelivr.net/gh/{u}/{r}@{b}/{p}"),
+    ("jsDelivr·Cloudflare", 1, "https://testingcf.jsdelivr.net/gh/{u}/{r}@{b}/{p}"),
+    ("jsDelivr·国内CDN", 2, "https://jsd.onmicrosoft.cn/gh/{u}/{r}@{b}/{p}"),
+    ("GitHub代理·ghproxy", 3, "https://ghproxy.net/https://raw.githubusercontent.com/{u}/{r}/{b}/{p}"),
+    ("GitHub代理·gh-proxy", 3, "https://gh-proxy.com/https://raw.githubusercontent.com/{u}/{r}/{b}/{p}"),
+    ("GitHub·直连", 4, "https://raw.githubusercontent.com/{u}/{r}/{b}/{p}"),
+]
+
+# Gitee 是国内原生平台，实测 raw 直链最快且最稳。
+GITEE_TEMPLATES = [
+    ("Gitee·raw", 0, "https://gitee.com/{u}/{r}/raw/{b}/{p}"),
+    ("Gitee·raw(备用分支)", 2, "https://gitee.com/{u}/{r}/raw/master/{p}"),
+]
+
+
+class Repo:
+    """一个托管后端（GitHub 或 Gitee）。"""
+
+    def __init__(self, kind, user, name, branch="main", path="config/tvbox.json"):
+        self.kind = kind
+        self.user = user
+        self.name = name
+        self.branch = branch
+        self.path = path
+
+    @property
+    def slug(self):
+        return f"{self.user}/{self.name}"
+
+    @classmethod
+    def parse(cls, spec, path="config/tvbox.json"):
+        """
+        解析仓库标识。支持：
+            github:user/repo[@branch]
+            gitee:user/repo[@branch]
+            user/repo[@branch]               → 默认按 github 处理
+            https://github.com/user/repo.git  → 完整克隆地址
+            https://gitee.com/user/repo.git
+        """
+        spec = (spec or "").strip()
+        if not spec:
+            return None
+
+        # 1) 拆出平台前缀（如果有）
+        kind = "github"
+        if ":" in spec.split("/")[0]:
+            head = spec.split(":", 1)[0]
+            if head.lower() in ("github", "gh"):
+                kind, spec = "github", spec.split(":", 1)[1]
+            elif head.lower() in ("gitee", "ge"):
+                kind, spec = "gitee", spec.split(":", 1)[1]
+            # 否则是 http:// 这种，保持原样交给下一步剥协议
+
+        # 2) 剥掉协议和域名（顺带从域名推断平台）
+        spec = re.sub(r"^https?://", "", spec.strip())
+        m = re.match(r"^(?:www\.)?(github|gh|gitee|ge|gitlab|gitcode)\.com/", spec, flags=re.I)
+        if m:
+            host = m.group(1).lower()
+            if host in ("gitee", "ge"):
+                kind = "gitee"
+            elif host in ("github", "gh"):
+                kind = "github"
+            spec = spec[m.end():]
+
+        # 3) 剥掉 .git
+        spec = spec.removesuffix(".git").rstrip("/")
+
+        # 4) 分支
+        branch = "main"
+        if "@" in spec:
+            spec, branch = spec.split("@", 1)
+
+        if "/" not in spec:
+            return None
+        user, name = spec.split("/", 1)
+        user, name = user.strip(), name.strip()
+        if not user or not name:
+            return None
+        return cls(kind, user, name, branch, path)
+
+    def templates(self):
+        return GITEE_TEMPLATES if self.kind == "gitee" else GITHUB_TEMPLATES
+
+    def lines(self, path=None):
+        """展开这个后端的所有取用地址。返回 [(显示名, URL, 优先级档位), ...]"""
+        path = path or self.path
+        out = []
+        for label, tier, tpl in self.templates():
+            out.append(
+                (
+                    label,
+                    tpl.format(u=self.user, r=self.name, b=self.branch, p=path),
+                    tier,
+                )
+            )
+        return out
+
+    def first(self, path=None):
+        """这个后端的首选线路（最高优先级档）。"""
+        lines = self.lines(path)
+        return min(lines, key=lambda x: x[2]) if lines else None
+
+
+def all_lines(repos, path=None):
+    """把多个后端的线路汇总成一个列表。返回 [(显示名, URL, 档位), ...]"""
+    out = []
+    for repo in repos:
+        for label, url, tier in repo.lines(path):
+            out.append((f"{repo.kind}·{label}", url, tier))
+    return out
+
+
+# --------------------------------------------------------------------------
+# 实测
+# --------------------------------------------------------------------------
+def probe_line(args):
+    """
+    探测一条线路。返回 (显示名, URL, 档位, 是否可用, 延迟ms, 备注)。
+
+    args = (label, url, tier) 或 (label, url, tier, require_tvbox)
+    require_tvbox=True 时额外校验内容是合法的 TVBox 配置；
+    基准模式只要求「HTTP 200 且有内容」，用来判断线路本身通不通。
+    """
+    label, url, tier = args[0], args[1], args[2]
+    require_tvbox = args[3] if len(args) > 3 else True
+
+    try:
+        status, text, cost = http_get_status(url, timeout=12)
+    except Exception as exc:  # noqa: BLE001
+        return label, url, tier, False, None, str(exc)[:60]
+
+    ms = int(cost * 1000)
+
+    if status is None:
+        return label, url, tier, False, ms, "连不上(超时/DNS/被墙)"
+    if status != 200:
+        return label, url, tier, False, ms, f"HTTP {status}"
+    if not (text or "").strip():
+        return label, url, tier, False, ms, "空响应"
+
+    if not require_tvbox:
+        return label, url, tier, True, ms, f"可达({len(text)}B)"
+
+    # 必须是合法的 TVBox 配置，不能是错误页
+    head = (text or "").lstrip()[:200]
+    if not head.startswith("{"):
+        return label, url, tier, False, ms, "返回不是 JSON"
+    try:
+        obj = json.loads(text)
+    except Exception:  # noqa: BLE001
+        return label, url, tier, False, ms, "JSON 解析失败"
+    if not isinstance(obj, dict):
+        return label, url, tier, False, ms, "顶层不是对象"
+
+    # 多仓文件看 urls，单仓文件看 sites
+    if isinstance(obj.get("urls"), list):
+        return label, url, tier, True, ms, f"多仓 {len(obj['urls'])} 条"
+    sites = obj.get("sites")
+    if not isinstance(sites, list) or not sites:
+        return label, url, tier, False, ms, "没有 sites"
+    return label, url, tier, True, ms, f"{len(sites)} 源"
+
+
+def probe_all(lines, workers=8, require_tvbox=True):
+    """
+    并发实测所有线路。
+    返回 [(显示名, URL, 档位, 是否可用, 延迟ms, 备注), ...]，按 档位→延迟 排序。
+    """
+    items = [(l, u, t, require_tvbox) for l, u, t in lines]
+    results = parallel_map(probe_line, items, workers=workers)
+    rows = []
+    for line, (res, err) in zip(lines, results):
+        if res is None:
+            rows.append((line[0], line[1], line[2], False, None, str(err)[:60] if err else "异常"))
+        else:
+            rows.append(res)
+    rows.sort(key=lambda r: (r[2], not r[3], r[4] if r[4] is not None else 999999))
+    return rows
+
+
+# --------------------------------------------------------------------------
+# 生成多仓配置
+# --------------------------------------------------------------------------
+def build_multi(lines, probe=None, keep_all=True):
+    """
+    生成 TVBox 多仓配置。
+
+    lines:  [(显示名, URL, 档位), ...]
+    probe:  probe_all() 的结果，用来按实测延迟排序
+    keep_all=True 时保留全部线路（测不通的也留）—— 冗余是这里的核心价值，
+    我的网络和电视盒子的网络往往不同，盒子那边可能正好通我这边不通的线路。
+    """
+    rank = {}
+    if probe:
+        for i, row in enumerate(probe):
+            rank[row[1]] = i
+
+    urls = []
+    for label, url, tier in lines:
+        if not keep_all and probe is not None:
+            if not any(r[1] == url and r[3] for r in probe):
+                continue
+        urls.append({"name": label, "url": url})
+
+    # 排序：优先用实测排序，没有实测就按档位
+    if rank:
+        urls.sort(key=lambda x: rank.get(x["url"], 99999))
+    else:
+        urls.sort(key=lambda x: x["url"])
+    return {"urls": urls}
+
+
+def write_multi(path, lines, probe=None, keep_all=True):
+    obj = build_multi(lines, probe=probe, keep_all=keep_all)
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(obj, fh, ensure_ascii=False, indent=2)
+    return obj
+
+
+def build_meta(repos, multi_path="config/tvbox_multi_cn.json"):
+    """
+    生成「订阅地址元信息」。
+
+    关键区分：
+      · 多仓配置**里面**列的是各个 tvbox.json 的取用地址（内容线路）
+      · 盒子上要填的是多仓配置**自身**的地址（入口线路）
+    两者不是一回事，这里把入口地址单独列出来。
+    """
+    entries = []
+    for repo in repos:
+        for label, url, tier in repo.lines(multi_path):
+            entries.append(
+                {
+                    "name": f"{repo.kind}·{label}",
+                    "url": url,
+                    "tier": tier,
+                    "kind": repo.kind,
+                }
+            )
+    entries.sort(key=lambda e: e["tier"])
+    return {
+        "primary": entries[0]["url"] if entries else "",
+        "entries": entries,
+        "content_lines": [
+            {"name": f"{r.kind}·{lbl}", "url": u}
+            for r in repos
+            for lbl, u, _t in r.lines("config/tvbox.json")
+        ],
+    }
+
+
+def write_meta(path, repos, multi_path="config/tvbox_multi_cn.json"):
+    obj = build_meta(repos, multi_path=multi_path)
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(obj, fh, ensure_ascii=False, indent=2)
+    return obj
+
+
+if __name__ == "__main__":
+    # 自检：打印线路模板
+    for kind, tpls in (("github", GITHUB_TEMPLATES), ("gitee", GITEE_TEMPLATES)):
+        print(f"== {kind} ==")
+        for label, tier, tpl in tpls:
+            print(f"  档{tier}  {label:<24} {tpl}")

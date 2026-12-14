@@ -1,0 +1,12 @@
+{
+  "urls": [
+    {
+      "name": "自建·全量单仓",
+      "url": "./tvbox.json"
+    },
+    {
+      "name": "自建·精简单仓",
+      "url": "./tvbox_top.json"
+    }
+  ]
+}
