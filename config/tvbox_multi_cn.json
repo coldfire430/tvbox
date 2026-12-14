@@ -1,20 +1,20 @@
 {
   "urls": [
     {
-      "name": "github·jsDelivr·Fastly",
-      "url": "https://fastly.jsdelivr.net/gh/coldfire430/tvbox@main/config/tvbox.json"
-    },
-    {
-      "name": "github·jsDelivr·Gcore",
-      "url": "https://gcore.jsdelivr.net/gh/coldfire430/tvbox@main/config/tvbox.json"
+      "name": "github·jsDelivr·Cloudflare",
+      "url": "https://testingcf.jsdelivr.net/gh/coldfire430/tvbox@main/config/tvbox.json"
     },
     {
       "name": "github·jsDelivr·主站",
       "url": "https://cdn.jsdelivr.net/gh/coldfire430/tvbox@main/config/tvbox.json"
     },
     {
-      "name": "github·jsDelivr·Cloudflare",
-      "url": "https://testingcf.jsdelivr.net/gh/coldfire430/tvbox@main/config/tvbox.json"
+      "name": "github·jsDelivr·Gcore",
+      "url": "https://gcore.jsdelivr.net/gh/coldfire430/tvbox@main/config/tvbox.json"
+    },
+    {
+      "name": "github·jsDelivr·Fastly",
+      "url": "https://fastly.jsdelivr.net/gh/coldfire430/tvbox@main/config/tvbox.json"
     },
     {
       "name": "github·jsDelivr·国内CDN",
