@@ -1,7 +1,9 @@
 tmp/
 deploy/
 config/sources.json
+config/sources_old.json
 config/probe.json
+config/probe_clean.json
 config/names.json
 config/线路测速.txt
 __pycache__/

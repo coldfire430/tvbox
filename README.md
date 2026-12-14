@@ -15,7 +15,9 @@ https://某站点/api.php/provide/vod/
 
 这个接口本身就吐 JSON，播放器直接就能读，**不需要执行任何第三方 JAR 代码**（安全性远好于爬虫站）。
 
-## 九个脚本，一条流水线
+## 两条流水线
+
+**主流水线**（生成普通版配置）：
 
 | 步骤 | 脚本 | 干什么 |
 |---|---|---|
@@ -26,10 +28,29 @@ https://某站点/api.php/provide/vod/
 | 5 生成 | `scripts/build.py` | 组装成 TVBox 能吃的配置，按推荐度排序 |
 | 6 部署 | `scripts/deploy.py` | 生成盒子部署包（含订阅地址清单） |
 | 7 发布 | `scripts/publish.py` | 推到 GitHub / Gitee，生成多仓降级配置 |
-| — 测速 | `scripts/mirror_test.py` | 实测各条国内线路的延迟，生成最优线路顺序 |
-| — 服务 | `scripts/serve.py` | 本地起服务，手机连同一 Wi-Fi 直接测 |
 
-`scripts/mirror.py` 是线路池定义（被 publish / mirror_test 共用）。
+**无成人流水线**（生成干净版配置）：
+
+| 步骤 | 脚本 | 干什么 |
+|---|---|---|
+| A 扫池 | `scripts/adult_scan_pool.py` | 扫全候选池，按分类名+标题实测判定成人/干净/证据不足 |
+| B 首页 | `scripts/adult_scan_home.py` | 实测播放器首页那一页有没有成人标题 |
+| C 探活 | `scripts/probe_clean.py` | 干净名单低并发探活 + 端到端验播 |
+| D 生成 | `scripts/build_clean.py` | 组装无成人版配置 |
+| E 复检 | `scripts/verify_clean.py` | **对着成品配置**再扫一遍（分类/首页/搜索/直播全通道） |
+
+**辅助工具**：
+
+| 脚本 | 干什么 |
+|---|---|
+| `scripts/mirror.py` | 线路池定义（被 publish / mirror_test 共用） |
+| `scripts/mirror_test.py` | 实测各条国内线路的延迟，生成最优线路顺序 |
+| `scripts/serve.py` | 本地起服务，手机连同一 Wi-Fi 直接测 |
+| `scripts/find_seeds.py` | 用 GitHub API 探测候选仓的配置文件路径，扩候选池 |
+| `scripts/expand_pool.py` | 递归展开多仓索引，验证候选池是否已到底 |
+| `scripts/adult_scan_live.py` | 直播 m3u 全频道名成人内容检测 |
+| `scripts/check_winbox.py` | 用 Win-Box 官方示例校验配置合法性 |
+| `scripts/check_workflow.py` | GitHub Actions 工作流结构自检 |
 
 ## 快速上手
 
@@ -50,6 +71,71 @@ python scripts/serve.py 8000 deploy   # 本地起服务（部署包目录）
 - `tvbox_top.json` —— 精简单仓（只留推荐度最高的 12 个站，低配盒子用）
 - `tvbox_multi.json` —— 多仓索引
 - `tvbox_multi_cn.json` —— **多仓降级配置**（国内线路自动切换，发布后生成）
+- `tvbox_clean.json` —— **无成人版**全量单仓（见下方「无成人版」）
+- `tvbox_clean_top.json` —— 无成人版精简单仓
+- `tvbox_clean_multi_cn.json` —— 无成人版多仓降级入口
+
+## 无成人版（给家里电视/孩子看用）
+
+公开的采集站里**绝大多数带成人分类**，实测 267 个候选源中：
+**51 个是确凿的成人站、58 个各带 1 个成人分类**（伦理片/伦理），
+只有 **17 个源实测零成人内容**。无成人版就是只留这 17 个。
+
+17 个不是最终数字，还要过活：**低并发探活后剩 14 个**，按片库去重再剩
+**11 个站**（对应 12 个独立片库，多个域名挂同一片库的只留最快的那条）；
+直播那边从 37 个里剔掉 1 个 2066 台的日文无码台和 1 个可疑台，剩 **35 个**。
+
+判定不是靠站名猜，是三条独立证据实测：
+
+| 检查 | 脚本 | 做什么 |
+|---|---|---|
+| 分类名 | `adult_scan.py` | 拉 `?ac=list` 的全部分类，匹配成人分类词 |
+| 视频标题 | `adult_scan.py` | 每个分类抽标题（自适应，保证 ≥15 条样本），匹配成人标题词 |
+| 首页内容 | `adult_scan_home.py` | 拉 `?ac=list` 的第一页 —— 这正是播放器首页显示的东西 |
+| 直播频道 | `adult_scan_live.py` | 拉整个 m3u，取**全部**频道名匹配（2066 台的日文无码台藏得很深，光看台数看不出来）|
+
+生成完之后还有一步**成品复检**：前面几段扫描是分段做的，各自用的名单可能不是同一批；
+`verify_clean.py` 直接对着 `config/tvbox_clean.json` 再实测一遍 —— 每个站拉分类、
+拉首页、拉搜索结果，每个直播拉整个 m3u。实测结果：**11/11 站、35/35 直播全部零命中**。
+
+### 为什么不能靠「删掉配置里的分类」来挡
+
+翻过 Win-Box 的实现（`app.asar` 里的 `dist/main.cjs` + renderer bundle）：
+
+- 主进程 `parseSortJson()` 读源站响应里的 `class` 字段 → `sortClasses`
+- 渲染进程 `ve.home()` → 标签页**直接用源站的分类列表**
+- 配置里的 `categories` 只在「配置」页的「预设分类」预览里用（按名字匹配 type_id），
+  **不参与播放器的标签过滤**
+
+所以源站只要有「伦理片」这个分类，播放器就一定会显示这个标签 —— 配置层藏不掉。
+**结论：想要干净，只能整源不要，不能靠洗分类。**
+
+### 用法
+
+```bash
+python scripts/adult_scan_pool.py 8 --retry   # 扫候选池，出干净名单
+python scripts/probe_clean.py 4                # 干净名单低并发探活+验播
+python scripts/adult_scan_home.py              # 首页实测
+python scripts/build_clean.py                  # 生成无成人版三件套
+python scripts/verify_clean.py 4               # 对着成品再复检一遍
+```
+
+盒子订阅地址和普通版**分开填**，别混：
+
+```
+普通版   https://cdn.jsdelivr.net/gh/coldfire430/tvbox@main/config/tvbox_multi_cn.json
+无成人版 https://cdn.jsdelivr.net/gh/coldfire430/tvbox@main/config/tvbox_clean_multi_cn.json
+```
+
+### 两句实话
+
+1. **源会挂，数量会变。** 干净名单是某一天的实测结果，源随时可能改域名、
+   换分类、甚至开始塞成人内容。定期重跑上面五条命令，
+   `verify_clean.py` 就是用来卡住「看起来还活着、其实已经脏了」的源。
+2. **直播是频道级保证，不是单个频道保证。** 35 个直播源里有一个是 11346 台的
+   全球直播聚合台 —— 它的**频道名**全部扫过、零成人命中，
+   但里面任何一个频道的实际画面是什么，扫描是管不到的。
+   介意的话，直播只留央视/卫视那几个精选源（`tvbox_clean_top.json` 里已经只留 5 个）。
 
 ## 排序逻辑（你看到的源顺序是怎么定的）
 

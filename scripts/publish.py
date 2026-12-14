@@ -45,8 +45,14 @@ PAYLOAD = (
     "tvbox_top.json",
     "tvbox_multi.json",
     "tvbox_multi_cn.json",
+    "tvbox_clean.json",
+    "tvbox_clean_top.json",
+    "tvbox_clean_multi_cn.json",
     "订阅地址.json",
 )
+
+# 无成人版的三件套（存在才发）
+CLEAN_PAYLOAD = ("tvbox_clean.json", "tvbox_clean_top.json", "tvbox_clean_multi_cn.json")
 
 
 def run(cmd, cwd=None, check=True, capture=False):
@@ -190,15 +196,24 @@ def purge_cdn(repo_slug, branch="main"):
     """
     import urllib.request
 
+    files = [
+        "tvbox.json",
+        "tvbox_top.json",
+        "tvbox_multi.json",
+        "tvbox_multi_cn.json",
+        "tvbox_clean.json",
+        "tvbox_clean_top.json",
+        "tvbox_clean_multi_cn.json",
+    ]
     ok = 0
-    for f in ("tvbox.json", "tvbox_top.json", "tvbox_multi.json", "tvbox_multi_cn.json"):
+    for f in files:
         url = f"https://purge.jsdelivr.net/gh/{repo_slug}@{branch}/config/{f}"
         try:
             with urllib.request.urlopen(url, timeout=15) as r:
                 ok += 1 if r.status == 200 else 0
         except Exception:  # noqa: BLE001
             pass
-    print(f"  jsDelivr 缓存已清理（{ok}/4），CDN 生效约需 1-3 分钟")
+    print(f"  jsDelivr 缓存已清理（{ok}/{len(files)}），CDN 生效约需 1-3 分钟")
 
 
 def gen_multi(repos):
@@ -223,6 +238,34 @@ def gen_multi(repos):
     print(f"  ✅ 订阅地址元信息：config/订阅地址.json")
     print(f"     首选入口：{meta['primary']}")
     return len(obj["urls"]), rows
+
+
+def gen_multi_clean(repos):
+    """
+    生成**无成人版**的多仓降级配置。
+
+    结构与普通版一样，只是里面的单仓换成 tvbox_clean.json / tvbox_clean_top.json。
+    入口线路仍用 jsDelivr 优先（入口文件几乎不变，要的是国内能打开）。
+    """
+    clean_file = os.path.join(CFG, "tvbox_clean.json")
+    if not os.path.exists(clean_file):
+        print("  ⚠️ 没有 tvbox_clean.json，跳过无成人版多仓配置")
+        return 0
+
+    lines = all_lines(repos, path="config/tvbox_clean.json")
+    print()
+    print(f"  实测无成人版 {len(lines)} 条线路 …")
+    rows = probe_all(lines, require_tvbox=True)
+    for label, url, tier, ok, ms, note in rows:
+        mark = "✅" if ok else "❌"
+        cost = f"{ms}ms" if ms is not None else "-"
+        print(f"    {mark} 档{tier} {cost:<9}{label:<30}{note}")
+
+    out = os.path.join(CFG, "tvbox_clean_multi_cn.json")
+    obj = write_multi(out, lines, probe=rows, keep_all=True)
+    print()
+    print(f"  ✅ 无成人版多仓配置：config/tvbox_clean_multi_cn.json（{len(obj['urls'])} 条线路）")
+    return len(obj["urls"])
 
 
 def main():
@@ -287,6 +330,7 @@ def main():
             live_repos.append(pushed[key])
     live_repos += [r for r in repos if r not in live_repos]
     alive, _rows = gen_multi(live_repos)
+    clean_alive = gen_multi_clean(live_repos)
 
     # 降级配置本身也要推上去，否则播放器拿不到它
     if not opt["dry"]:
@@ -333,10 +377,20 @@ def main():
         if entry:
             print(f"    {repo.kind:<8}→ {entry[1]}")
     print()
+    if clean_alive:
+        print("  【无成人版·另一条订阅】源站实测零成人内容：")
+        print()
+        for repo in live_repos:
+            entry = repo.first_entry("config/tvbox_clean_multi_cn.json")
+            if entry:
+                print(f"    {repo.kind:<8}→ {entry[1]}")
+        print()
     print("  【备选·单仓直连】")
     for repo in live_repos:
         print(f"    全量 {repo.first('config/tvbox.json')[1]}")
         print(f"    精简 {repo.first('config/tvbox_top.json')[1]}")
+        if clean_alive:
+            print(f"    无成人 {repo.first('config/tvbox_clean.json')[1]}")
     print()
     print(f"  共 {alive} 条内容线路参与降级。")
     if any(r.kind == "gitee" for r in live_repos):

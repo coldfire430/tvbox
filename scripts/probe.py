@@ -231,16 +231,20 @@ def probe_live(url):
 
 def main():
     limit = int(sys.argv[1]) if len(sys.argv) > 1 else 400
+    # 直播源单独限量：m3u 文件动辄上千台，一次下载几十兆，
+    # 全部拉一遍太慢也没必要，取前 N 个够用了
+    live_limit = int(sys.argv[2]) if len(sys.argv) > 2 else 200
     with open(SRC, "r", encoding="utf-8") as f:
         src = json.load(f)
 
     cms_list = src.get("cms_api") or []
     live_list = src.get("live_url") or []
     cms_list = cms_list[:limit]
-    live_list = live_list[:limit]
+    live_list = live_list[:live_limit]
 
     print(f"[1/2] 探测采集站 {len(cms_list)} 个 …")
-    cms_res = parallel_map(probe_cms, cms_list, workers=10)
+    cms_workers = int(sys.argv[3]) if len(sys.argv) > 3 else 8
+    cms_res = parallel_map(probe_cms, cms_list, workers=cms_workers)
 
     print(f"[2/2] 探测直播源 {len(live_list)} 个 …")
     live_res = parallel_map(probe_live, live_list, workers=LIVE_WORKERS)

@@ -1,0 +1,1735 @@
+{
+  "http://lisha521.dynv6.net.fh4u.org/tv.txt": {
+    "url": "http://lisha521.dynv6.net.fh4u.org/tv.txt",
+    "total": 2624,
+    "hits": [],
+    "weak_hits": [],
+    "ratio": 0.0,
+    "verdict": "clean",
+    "error": "",
+    "sample": [
+      "CCTV1",
+      "CCTV1",
+      "CCTV1",
+      "CCTV1",
+      "CCTV1",
+      "CCTV1",
+      "CCTV1",
+      "CCTV1",
+      "CCTV1",
+      "CCTV1"
+    ]
+  },
+  "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/result.m3u": {
+    "url": "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/result.m3u",
+    "total": 1619,
+    "hits": [],
+    "weak_hits": [],
+    "ratio": 0.0,
+    "verdict": "clean",
+    "error": "",
+    "sample": [
+      "2026-08-27 14:06:22",
+      "CCTV-1",
+      "CCTV-1",
+      "CCTV-1",
+      "CCTV-1",
+      "CCTV-1",
+      "CCTV-2",
+      "CCTV-2",
+      "CCTV-2",
+      "CCTV-2"
+    ]
+  },
+  "https://gh-proxy.org/https://raw.githubusercontent.com/wujiangliu/live-sources/refs/heads/main/bhmb.m3u": {
+    "url": "https://gh-proxy.org/https://raw.githubusercontent.com/wujiangliu/live-sources/refs/heads/main/bhmb.m3u",
+    "total": 1288,
+    "hits": [],
+    "weak_hits": [],
+    "ratio": 0.0,
+    "verdict": "clean",
+    "error": "",
+    "sample": [
+      "CCTV1综合",
+      "CCTV2财经",
+      "CCTV3综艺",
+      "CCTV4中文国际",
+      "CCTV5体育",
+      "CCTV6电影",
+      "CCTV7国防军事",
+      "CCTV8电视剧",
+      "CCTV9纪录",
+      "CCTV10科教"
+    ]
+  },
+  "https://cdn.gh-proxy.org/https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u": {
+    "url": "https://cdn.gh-proxy.org/https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u",
+    "total": 1286,
+    "hits": [],
+    "weak_hits": [],
+    "ratio": 0.0,
+    "verdict": "clean",
+    "error": "",
+    "sample": [
+      "CCTV-1",
+      "CCTV-1",
+      "CCTV-1",
+      "CCTV-1",
+      "CCTV-1",
+      "CCTV-1",
+      "CCTV-1",
+      "CCTV-2",
+      "CCTV-2",
+      "CCTV-2"
+    ]
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/andywe0921-ops/iptvsuxuang/main/%E7%9B%B4%E6%92%AD%E6%BA%902_suxuang%E5%A4%A7%E5%85%A8.m3u": {
+    "url": "https://gh-proxy.com/https://raw.githubusercontent.com/andywe0921-ops/iptvsuxuang/main/%E7%9B%B4%E6%92%AD%E6%BA%902_suxuang%E5%A4%A7%E5%85%A8.m3u",
+    "total": 1273,
+    "hits": [],
+    "weak_hits": [],
+    "ratio": 0.0,
+    "verdict": "clean",
+    "error": "",
+    "sample": [
+      "北京卫视4K",
+      "东方卫视4K",
+      "湖南卫视4K",
+      "浙江卫视4K",
+      "江苏卫视4K",
+      "广东卫视4K",
+      "深圳卫视4K",
+      "山东卫视4K",
+      "四川卫视4K",
+      "苏州4K"
+    ]
+  },
+  "https://cfg.m2027.icu/live91.m3u": {
+    "url": "https://cfg.m2027.icu/live91.m3u",
+    "total": 538,
+    "hits": [],
+    "weak_hits": [],
+    "ratio": 0.0,
+    "verdict": "clean",
+    "error": "",
+    "sample": [
+      "CCTV-1HD",
+      "CCTV-2HD",
+      "CCTV-3HD",
+      "CCTV-4HD",
+      "CCTV-5HD",
+      "CCTV-6HD",
+      "CCTV-7HD",
+      "CCTV-8HD",
+      "CCTV-9HD",
+      "CCTV-10HD"
+    ]
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/andywe0921-ops/iptvauto/main/%E7%9B%B4%E6%92%AD%E6%BA%903_guovin%E8%87%AA%E5%8A%A8.m3u": {
+    "url": "https://gh-proxy.com/https://raw.githubusercontent.com/andywe0921-ops/iptvauto/main/%E7%9B%B4%E6%92%AD%E6%BA%903_guovin%E8%87%AA%E5%8A%A8.m3u",
+    "total": 473,
+    "hits": [],
+    "weak_hits": [],
+    "ratio": 0.0,
+    "verdict": "clean",
+    "error": "",
+    "sample": [
+      "2026-08-27 14:06:22",
+      "CCTV-1",
+      "CCTV-1",
+      "CCTV-1",
+      "CCTV-1",
+      "CCTV-1",
+      "CCTV-2",
+      "CCTV-2",
+      "CCTV-2",
+      "CCTV-2"
+    ]
+  },
+  "https://cfg.m2027.icu/live1080.m3u": {
+    "url": "https://cfg.m2027.icu/live1080.m3u",
+    "total": 420,
+    "hits": [],
+    "weak_hits": [],
+    "ratio": 0.0,
+    "verdict": "clean",
+    "error": "",
+    "sample": [
+      "浙江教科影视",
+      "TVB剧集台",
+      "东森电影",
+      "火凤凰之战狼七",
+      "1987年春晚",
+      "1988年春晚",
+      "1989年春晚",
+      "2024年春晚",
+      "上虞文化影院",
+      "东阳影视生活"
+    ]
+  },
+  "https://gh-proxy.org/raw.githubusercontent.com/vbskycn/iptv/refs/heads/master/tv/iptv4.m3u": {
+    "url": "https://gh-proxy.org/raw.githubusercontent.com/vbskycn/iptv/refs/heads/master/tv/iptv4.m3u",
+    "total": 335,
+    "hits": [],
+    "weak_hits": [],
+    "ratio": 0.0,
+    "verdict": "clean",
+    "error": "",
+    "sample": [
+      "CCTV13",
+      "CCTV17",
+      "CCTV怀旧剧场",
+      "CCTV第一剧场",
+      "CGTN",
+      "CGTN法语",
+      "CGTN西语",
+      "CGTN阿语",
+      "CCTV4K",
+      "CCTV文化精品"
+    ]
+  },
+  "https://gh-proxy.org/https://raw.githubusercontent.com/niuber/iptv-api/refs/heads/master/output/iptv.m3u": {
+    "url": "https://gh-proxy.org/https://raw.githubusercontent.com/niuber/iptv-api/refs/heads/master/output/iptv.m3u",
+    "total": 264,
+    "hits": [],
+    "weak_hits": [],
+    "ratio": 0.0,
+    "verdict": "clean",
+    "error": "",
+    "sample": [
+      "2026-12-14 14:09:57",
+      "CCTV-1",
+      "CCTV-1",
+      "CCTV-1",
+      "CCTV-1",
+      "CCTV-1",
+      "CCTV-2",
+      "CCTV-2",
+      "CCTV-2",
+      "CCTV-2"
+    ]
+  },
+  "https://gh-proxy.org/https://github.com/jia070310/lemonTV/blob/main/iptv-fe.m3u": {
+    "url": "https://gh-proxy.org/https://github.com/jia070310/lemonTV/blob/main/iptv-fe.m3u",
+    "total": 124,
+    "hits": [],
+    "weak_hits": [],
+    "ratio": 0.0,
+    "verdict": "clean",
+    "error": "",
+    "sample": [
+      "CCTV1综合",
+      "CCTV2财经",
+      "CCTV3综艺",
+      "CCTV4中文国际",
+      "CCTV4欧洲",
+      "CCTV4美洲",
+      "CCTV5+体育赛事",
+      "CCTV5体育",
+      "CCTV6电影",
+      "CCTV7国防军事"
+    ]
+  },
+  "http://www.52top.com.cn:678/downloads/migu.txt": {
+    "url": "http://www.52top.com.cn:678/downloads/migu.txt",
+    "total": 123,
+    "hits": [],
+    "weak_hits": [],
+    "ratio": 0.0,
+    "verdict": "clean",
+    "error": "",
+    "sample": [
+      "CCTV1综合",
+      "CCTV2财经",
+      "CCTV3综艺",
+      "CCTV4中文国际",
+      "CCTV5体育",
+      "CCTV5+体育赛事",
+      "CCTV6电影",
+      "CCTV7国防军事",
+      "CCTV8电视剧",
+      "CCTV9纪录"
+    ]
+  },
+  "https://down.nigx.cn/raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u": {
+    "url": "https://down.nigx.cn/raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u",
+    "total": 120,
+    "hits": [],
+    "weak_hits": [],
+    "ratio": 0.0,
+    "verdict": "clean",
+    "error": "",
+    "sample": [
+      "CCTV1",
+      "CCTV2",
+      "CCTV3",
+      "CCTV4",
+      "CCTV5",
+      "CCTV5+",
+      "CCTV6",
+      "CCTV7",
+      "CCTV8",
+      "CCTV9"
+    ]
+  },
+  "http://lisha521.dynv6.net.fh4u.org/iptv.txt": {
+    "url": "http://lisha521.dynv6.net.fh4u.org/iptv.txt",
+    "total": 106,
+    "hits": [],
+    "weak_hits": [],
+    "ratio": 0.0,
+    "verdict": "clean",
+    "error": "",
+    "sample": [
+      "重温经典",
+      "CHC家庭影院",
+      "CHC动作电影",
+      "CCTV1",
+      "CCTV2",
+      "CCTV3",
+      "CCTV4",
+      "CCTV5",
+      "CCTV5+",
+      "CCTV6"
+    ]
+  },
+  "https://cdn.gh-proxy.org/https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/ipv6.m3u": {
+    "url": "https://cdn.gh-proxy.org/https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/ipv6.m3u",
+    "total": 82,
+    "hits": [],
+    "weak_hits": [],
+    "ratio": 0.0,
+    "verdict": "clean",
+    "error": "",
+    "sample": [
+      "CCTV-1综合",
+      "CCTV-2财经",
+      "CCTV-3综艺",
+      "CCTV-4中文国际",
+      "CCTV-5体育",
+      "CCTV-5+体育赛事",
+      "CCTV-6电影",
+      "CCTV-7国防军事",
+      "CCTV-8电视剧",
+      "CCTV-9纪录"
+    ]
+  },
+  "https://gh.sixyin.com/https://raw.githubusercontent.com/10000ge10000/iptv-api/refs/heads/master/output/user_result.m3u": {
+    "url": "https://gh.sixyin.com/https://raw.githubusercontent.com/10000ge10000/iptv-api/refs/heads/master/output/user_result.m3u",
+    "total": 41,
+    "hits": [],
+    "weak_hits": [],
+    "ratio": 0.0,
+    "verdict": "clean",
+    "error": "",
+    "sample": [
+      "CCTV-2",
+      "CCTV-3",
+      "CCTV-7",
+      "CCTV-10",
+      "CCTV-11",
+      "CCTV-12",
+      "CCTV-15",
+      "CCTV-17",
+      "广东卫视",
+      "浙江卫视"
+    ]
+  },
+  "http://m.szyyds.cn/api.php?token=8664f352657e8b13585bcf0f84fc3512": {
+    "url": "http://m.szyyds.cn/api.php?token=8664f352657e8b13585bcf0f84fc3512",
+    "total": 20,
+    "hits": [],
+    "weak_hits": [],
+    "ratio": 0.0,
+    "verdict": "clean",
+    "error": "",
+    "sample": [
+      "北京卫视",
+      "吉林卫视",
+      "四川卫视",
+      "安徽卫视",
+      "山东卫视",
+      "山西卫视",
+      "广东卫视",
+      "广西卫视",
+      "深圳卫视",
+      "辽宁卫视"
+    ]
+  },
+  "https://cf.ddngo.space/cctv.m3u": {
+    "url": "https://cf.ddngo.space/cctv.m3u",
+    "total": 1,
+    "hits": [],
+    "weak_hits": [],
+    "ratio": 0.0,
+    "verdict": "clean",
+    "error": "",
+    "sample": [
+      "CCTV5·IPv4直连"
+    ]
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/zeee-u/lzh06/main/fl.m3u": {
+    "url": "https://gh-proxy.com/https://raw.githubusercontent.com/zeee-u/lzh06/main/fl.m3u",
+    "total": 2066,
+    "hits": [
+      {
+        "name": "-夫婦げんかで家出してきた妊活中の義姉さんにこっそり中出しした僕！",
+        "word": "中出し"
+      },
+      {
+        "name": "-流出版-吉澤明步無碼流出2！",
+        "word": "無碼"
+      },
+      {
+        "name": "-流出版-瀧本梨絵 ③無碼流出！",
+        "word": "無碼"
+      },
+      {
+        "name": "-寿退社を祝う温泉旅行で、私は上司に中出しされ続けて―！",
+        "word": "中出し"
+      },
+      {
+        "name": "【水果派】陷落的调教",
+        "word": "调教"
+      },
+      {
+        "name": "060218_695-1pon 極上3穴中出し-朝桐光",
+        "word": "中出し"
+      },
+      {
+        "name": "110119-001-carib 中出しセックス-吉岡蓮美",
+        "word": "中出し"
+      },
+      {
+        "name": "360酒店偷拍-热恋期间的小情侣酒店啪啪",
+        "word": "偷拍"
+      },
+      {
+        "name": "360酒店偷拍-热恋期间的小情侣酒店啪啪",
+        "word": "偷拍"
+      },
+      {
+        "name": "俺の娘が嫁の不倫相手の子だと判明したので親戚全員集めて復讐種付け孕ませ輪●",
+        "word": "不倫"
+      },
+      {
+        "name": "爸氣十足 EP2/潮吹噴發的乾爹調教!/TZ-012",
+        "word": "調教"
+      },
+      {
+        "name": "爸氣十足 EP4(下)/手銬調教制服遊戲/TZ-026",
+        "word": "調教"
+      },
+      {
+        "name": "爸氣十足EP3/乾爹情趣調教贈禮!/TZ-013",
+        "word": "調教"
+      },
+      {
+        "name": "暴力调教白丝嫩萝莉-小二先生",
+        "word": "调教"
+      },
+      {
+        "name": "本気汁垂れ流してガチイキに初老も感動中出し",
+        "word": "中出し"
+      },
+      {
+        "name": "不当解雇した年下上司の奥さんへ仕返しの復讐中出し",
+        "word": "中出し"
+      },
+      {
+        "name": "不倫はダメだって世間は言うけど会いたかったから来ちゃった～",
+        "word": "不倫"
+      },
+      {
+        "name": "超高級中出し専門ソープ リリー",
+        "word": "中出し"
+      },
+      {
+        "name": "初出勤の無知なデリヘル嬢に中出しまでしちゃいました ~",
+        "word": "中出し"
+      },
+      {
+        "name": "初中出し解禁",
+        "word": "中出し"
+      },
+      {
+        "name": "搭讪滴滴司机回家做爱",
+        "word": "做爱"
+      },
+      {
+        "name": "大 脂肪 奶 贝贝 索菲亚 李 在 健身房 做爱",
+        "word": "做爱"
+      },
+      {
+        "name": "大興奮?びしょ濡れマンコに生ハメ中出し",
+        "word": "中出し"
+      },
+      {
+        "name": "调教黑丝小母狗皮鞭抽打",
+        "word": "调教"
+      },
+      {
+        "name": "調教してください-古瀬玲",
+        "word": "調教"
+      },
+      {
+        "name": "東熱極中出し",
+        "word": "中出し"
+      },
+      {
+        "name": "東熱流ガチ中出し",
+        "word": "中出し"
+      },
+      {
+        "name": "短片-久违中出",
+        "word": "中出"
+      },
+      {
+        "name": "富婆偷情被偷拍亏大了",
+        "word": "偷情"
+      },
+      {
+        "name": "高端车模私会土豪自拍外泄，激烈碰撞，高潮迭起",
+        "word": "自拍"
+      },
+      {
+        "name": "高端车模私会土豪自拍外泄，激烈碰撞，高潮迭起",
+        "word": "自拍"
+      },
+      {
+        "name": "高三学妹手机丢失自拍外泄小穴粉嫩阴毛超多",
+        "word": "自拍"
+      },
+      {
+        "name": "豪门大小姐勾引家仆做爱爽歪歪",
+        "word": "做爱"
+      },
+      {
+        "name": "后妈婚内出轨儿子激情乱伦-糖糖",
+        "word": "乱伦"
+      },
+      {
+        "name": "黄瓜招待所自拍新片-按摩桑拿篇",
+        "word": "自拍"
+      },
+      {
+        "name": "会所偷拍小伙躺平享受，啪啪来全套",
+        "word": "偷拍"
+      },
+      {
+        "name": "饥渴难耐，楼梯间做爱",
+        "word": "做爱"
+      },
+      {
+        "name": "极品漂亮学妹自拍 非常白嫩 真嫩8",
+        "word": "自拍"
+      },
+      {
+        "name": "极品嫂子引诱泰迪之称的小弟与自已偷情",
+        "word": "偷情"
+      },
+      {
+        "name": "結婚二十年目の四十八歳熟膣大量中出しみき",
+        "word": "中出し"
+      },
+      {
+        "name": "今日は俺の誕生日だからプレゼントに中出ししていい？",
+        "word": "中出し"
+      },
+      {
+        "name": "今日はイッてもおしゃぶりヤメないよ タマ竿アナルまで舐め尽くして精子まみれ追撃お掃除フェラチオ",
+        "word": "フェラ"
+      },
+      {
+        "name": "精东影业JD138确诊了还是想做爱",
+        "word": "做爱"
+      },
+      {
+        "name": "精东影业JDBC009叫鸡叫到亲妹妹乱伦带妹上岸",
+        "word": "乱伦"
+      },
+      {
+        "name": "精东影业JDBC019趁爸妈不在家兄妹偷做爱",
+        "word": "做爱"
+      },
+      {
+        "name": "精东影业JDBC030母子乱伦大中午被儿子硬上",
+        "word": "乱伦"
+      },
+      {
+        "name": "精选 偷拍 跟同事酒店出差",
+        "word": "偷拍"
+      },
+      {
+        "name": "精子は飲むものだと元カレに調教されま",
+        "word": "調教"
+      },
+      {
+        "name": "酒店偷拍-中年胖哥艳福不浅玩身材苗条大奶学生妹 骑她脸上喂她吃J8!",
+        "word": "偷拍"
+      },
+      {
+        "name": "绝对领域LY-010小姨子与我的乱伦之恋",
+        "word": "乱伦"
+      },
+      {
+        "name": "卡哇伊小萝莉 卖萌自拍超可爱 娇嫩听话啪啪很投入 赚到外快高兴离开",
+        "word": "自拍"
+      },
+      {
+        "name": "可爱的金发丽卡明星在瑜伽后做爱",
+        "word": "做爱"
+      },
+      {
+        "name": "恐怖で震えながら強制連続中出し。",
+        "word": "中出し"
+      },
+      {
+        "name": "捆棒調教的愛慾",
+        "word": "調教"
+      },
+      {
+        "name": "流出版-大橋優子無碼流出",
+        "word": "無碼"
+      },
+      {
+        "name": "流出版-吉澤明步無碼流出-Part 3",
+        "word": "無碼"
+      },
+      {
+        "name": "流出版-美雪艾莉絲無碼流出",
+        "word": "無碼"
+      },
+      {
+        "name": "流出版-水無瀨優夏無碼流出",
+        "word": "無碼"
+      },
+      {
+        "name": "流出版-水元優奈無碼流出",
+        "word": "無碼"
+      },
+      {
+        "name": "流出版-小野寺梨紗無碼流出",
+        "word": "無碼"
+      },
+      {
+        "name": "流出版-陽田まり無碼流出",
+        "word": "無碼"
+      },
+      {
+        "name": "流出版-音梓無碼流出1",
+        "word": "無碼"
+      },
+      {
+        "name": "流出版-優希まこと無碼流出",
+        "word": "無碼"
+      },
+      {
+        "name": "流出版-園田美櫻無碼流出",
+        "word": "無碼"
+      },
+      {
+        "name": "旅馆偷拍身材很棒的大奶炮友",
+        "word": "偷拍"
+      },
+      {
+        "name": "毎日中出しされていたなんて知らなかった。",
+        "word": "中出し"
+      },
+      {
+        "name": "美形の上、とってもエロい、申し分ない極上",
+        "word": "エロ"
+      },
+      {
+        "name": "媚薬キメセク相部屋NTR 身を滅ぼすまでひたすらメス堕ち",
+        "word": "媚薬"
+      },
+      {
+        "name": "萌萌学生妹勾引摄影师做爱",
+        "word": "做爱"
+      },
+      {
+        "name": "夢の共演Wパイパン中出し-Part 1",
+        "word": "中出し"
+      },
+      {
+        "name": "蜜桃传媒PME020禁忌乱伦小姨强上姪儿",
+        "word": "乱伦"
+      },
+      {
+        "name": "你想做爱或走",
+        "word": "做爱"
+      },
+      {
+        "name": "你需要调教一下",
+        "word": "调教"
+      },
+      {
+        "name": "热恋小情侣自拍，手机丢失外泄，清纯校花被操的表情痛苦",
+        "word": "自拍"
+      },
+      {
+        "name": "热恋小情侣自拍，手机丢失外泄，清纯校花被操的表情痛苦",
+        "word": "自拍"
+      },
+      {
+        "name": "日本-れている内にだんだん気になる存在になって最後は自分から仕返し中出し",
+        "word": "中出し"
+      },
+      {
+        "name": "入院中にオナニーしようとしたらナースが邪魔しに来る",
+        "word": "ナース"
+      },
+      {
+        "name": "三上悠亚唯一无码片",
+        "word": "无码"
+      },
+      {
+        "name": "上原亚衣无码私处特写加勒比",
+        "word": "无码"
+      },
+      {
+        "name": "神棍占卜如果你不做爱你会不开心的",
+        "word": "做爱"
+      },
+      {
+        "name": "探花赵公子-自拍领导的交易工具",
+        "word": "自拍"
+      },
+      {
+        "name": "天美传媒TMBC026打赏主播真约炮",
+        "word": "约炮"
+      },
+      {
+        "name": "天美传媒TMG111第一次和喜欢的哥哥做爱",
+        "word": "做爱"
+      },
+      {
+        "name": "天美传媒TMP0037约炮约到玩具爱好者",
+        "word": "约炮"
+      },
+      {
+        "name": "天美传媒TMP0068姐弟禁忌约炮",
+        "word": "约炮"
+      },
+      {
+        "name": "天美传媒TMW125小区管理员偷拍威胁做爱否则外流影片",
+        "word": "做爱"
+      },
+      {
+        "name": "铁链捆绑调教",
+        "word": "调教"
+      },
+      {
+        "name": "偷情隔避美少妇操完就走",
+        "word": "偷情"
+      },
+      {
+        "name": "未だに現役で母さんを抱きまくる僕の絶倫オヤジに嫁が欲情して危険日狙って中出し逆夜",
+        "word": "中出し"
+      },
+      {
+        "name": "小情侣大白天阳台做爱一览无余-思思",
+        "word": "做爱"
+      },
+      {
+        "name": "新年贴春联与小叔的激情偷情",
+        "word": "偷情"
+      },
+      {
+        "name": "星空传媒XKG101儿媳和公公乱伦报复出轨的老公",
+        "word": "乱伦"
+      },
+      {
+        "name": "星空传媒XKG111在病房自慰的护士被偷拍威胁",
+        "word": "偷拍"
+      },
+      {
+        "name": "星空传媒XKQP015新婚少妇婚前和网友无套疯狂做爱",
+        "word": "做爱"
+      },
+      {
+        "name": "異常興奮的中出",
+        "word": "中出"
+      },
+      {
+        "name": "永远不要忘记与萨布丽娜做爱",
+        "word": "做爱"
+      },
+      {
+        "name": "与比尔做爱",
+        "word": "做爱"
+      },
+      {
+        "name": "约炮高颜值极品外围妹穿着黑丝沙发干到床上",
+        "word": "约炮"
+      },
+      {
+        "name": "约炮极品在校兼职学生妹-杏吧老王",
+        "word": "约炮"
+      },
+      {
+        "name": "约炮美容院老板娘穿着情趣内衣干奶子貌似又大了直接干到高潮",
+        "word": "约炮"
+      },
+      {
+        "name": "约炮遇到大学校花用J8征服她",
+        "word": "约炮"
+      },
+      {
+        "name": "ABP-408 上原瑞穂无码流出",
+        "word": "无码"
+      },
+      {
+        "name": "ABP-588 熊倉しょうこ无码流出",
+        "word": "无码"
+      },
+      {
+        "name": "ADN-448 与我儿子的朋友做爱-夏目彩春",
+        "word": "做爱"
+      },
+      {
+        "name": "ATID-549 我的邻居每天晚上都吵着要做爱",
+        "word": "做爱"
+      },
+      {
+        "name": "BLK-618 让我们去旅行和做爱吧",
+        "word": "做爱"
+      },
+      {
+        "name": "BONY-039 专门从事播种中出的工作-結城りの",
+        "word": "中出"
+      },
+      {
+        "name": "CEMD-290 让我们在露营车里做爱吧",
+        "word": "做爱"
+      },
+      {
+        "name": "EDMosaic-短发妹在床上被小哥哥用器具玩弄完小穴后抽插做爱",
+        "word": "做爱"
+      },
+      {
+        "name": "FC2PPV-1233280 【現役ナースx着衣】合コンで東●医大病院勤務スレンダーナースをゲット！口説いてハメ撮り成功",
+        "word": "エロ"
+      },
+      {
+        "name": "FC2PPV-1233604 【初！3Ｐ連続種付け】【バレたら危険】19歳?某ネトゲ声優と禁断の3Pハメ撮り?デビュー前",
+        "word": "中出し"
+      },
+      {
+        "name": "FSET-672 与护士在密室里做爱",
+        "word": "做爱"
+      },
+      {
+        "name": "HUNBL-125 調教姉妹",
+        "word": "調教"
+      },
+      {
+        "name": "HUNTB-443 所以我们又一起做爱吧",
+        "word": "做爱"
+      },
+      {
+        "name": "Hカップ恵体グラドル 安位カヲル エロス覚醒はじめての大?痙?攣スペシャル",
+        "word": "エロ"
+      },
+      {
+        "name": "JUL-161 永无止境中出的日子-北条麻妃",
+        "word": "中出"
+      },
+      {
+        "name": "JUQ-188 激烈的偷情-岬さくら",
+        "word": "偷情"
+      },
+      {
+        "name": "KSBJ-231 家庭内不倫-杏奈",
+        "word": "不倫"
+      },
+      {
+        "name": "MAS-018 农村乱伦-二ノ宮慶子",
+        "word": "乱伦"
+      },
+      {
+        "name": "meyd-401 充满汗水的浓厚外遇中出-希島あいり",
+        "word": "中出"
+      },
+      {
+        "name": "MPG-0042真实兄弟3P乱伦",
+        "word": "乱伦"
+      },
+      {
+        "name": "MSD-001/乱伦迷情药",
+        "word": "乱伦"
+      },
+      {
+        "name": "MSD-057/小模特私房约炮",
+        "word": "约炮"
+      },
+      {
+        "name": "MSD-158/中出玉足粉鲍苗族妹妹",
+        "word": "中出"
+      },
+      {
+        "name": "MUDR-066 第一次做爱的记录-星咲セイラ",
+        "word": "做爱"
+      },
+      {
+        "name": "n0476 白衣の変態輪カン調教孕汁",
+        "word": "調教"
+      },
+      {
+        "name": "n0629 榎本すみれ東熱極中出し",
+        "word": "中出し"
+      },
+      {
+        "name": "NTR自慢日記～Gカップの生意気教育ママを、媚薬と巨チンでイカせまくって ここまでの潮吹きドマゾ雌犬に…",
+        "word": "媚薬"
+      },
+      {
+        "name": "OLを会社帰りに鬼中出し",
+        "word": "中出し"
+      },
+      {
+        "name": "PRED-406 悪質クレーマー親父に謝罪失禁しながら何度も中出しされたワタシ… 月乃露娜",
+        "word": "中出し"
+      },
+      {
+        "name": "QQOG-039滴滴司机的约炮实录",
+        "word": "约炮"
+      },
+      {
+        "name": "QQOG-040无耻中出白浆学生妹",
+        "word": "中出"
+      },
+      {
+        "name": "snis-928  四个月的秘密偷拍-明日花キララ",
+        "word": "偷拍"
+      },
+      {
+        "name": "SORA-335 前略、通りすがりの貴方様 私が発情する前にマ◎コの媚薬栓抜いてください… 丹羽蓳",
+        "word": "媚薬"
+      },
+      {
+        "name": "SSIS-605 每天晚上都和他做爱-葵つかさ",
+        "word": "做爱"
+      },
+      {
+        "name": "SSIS-636 只和大哥哥做爱-未歩なな",
+        "word": "做爱"
+      },
+      {
+        "name": "SSIS-655 决定去哪里做爱-miru",
+        "word": "做爱"
+      },
+      {
+        "name": "stars-209 和大叔疯狂潮吹做爱-唯井まひろ",
+        "word": "做爱"
+      },
+      {
+        "name": "STCV-246 偷拍与演唱会结束後的偶像做爱的样子",
+        "word": "做爱"
+      },
+      {
+        "name": "VEC-579 当着儿子的面强行在里面做爱",
+        "word": "做爱"
+      },
+      {
+        "name": "xvsr-525 只是为了追求快感而中出做爱摄影",
+        "word": "中出"
+      },
+      {
+        "name": "XVSR-696 中出風俗嬢-さつき芽衣",
+        "word": "中出"
+      },
+      {
+        "name": "アナルペロペロフェラ抜き",
+        "word": "フェラ"
+      },
+      {
+        "name": "エロみのあるハメ撮り盗撮-part 1",
+        "word": "エロ"
+      },
+      {
+        "name": "お掃除フェラまでしてくれるナースコスのデリヘル嬢",
+        "word": "ナース"
+      },
+      {
+        "name": "お義姉さんの美尻がエロすぎるから",
+        "word": "エロ"
+      },
+      {
+        "name": "おじさんに調教されまくる浴衣乱れる温泉デート",
+        "word": "調教"
+      },
+      {
+        "name": "このカラダで私は生きていく！引きこもり神クビレBODY 初めてのナマ中出し",
+        "word": "中出し"
+      },
+      {
+        "name": "そのまま內部に中出しです",
+        "word": "中出し"
+      },
+      {
+        "name": "ローションエロダンス Vol.3",
+        "word": "エロ"
+      }
+    ],
+    "weak_hits": [
+      {
+        "name": "【免费】偷窥妈妈自慰",
+        "word": "自慰"
+      },
+      {
+        "name": "爱豆传媒ID5225自慰婚戒掉阴道粗屌挚友来相助",
+        "word": "自慰"
+      },
+      {
+        "name": "白肤长腿妹竟然用青瓜自慰 还抽插出白浆",
+        "word": "自慰"
+      },
+      {
+        "name": "白棉袜萝莉",
+        "word": "萝莉"
+      },
+      {
+        "name": "白丝体操服的诱惑",
+        "word": "诱惑"
+      },
+      {
+        "name": "超美网红模特自慰了解一下？",
+        "word": "自慰"
+      },
+      {
+        "name": "出差老公偷袭回家撞到老婆在自慰-半雪",
+        "word": "自慰"
+      },
+      {
+        "name": "弟弟看见姐姐自慰提枪上马就是干",
+        "word": "自慰"
+      },
+      {
+        "name": "短片-白丝诱惑",
+        "word": "诱惑"
+      },
+      {
+        "name": "高质量苗条身材大奶妹子 吃完夜宵再来一炮沙发后入大力猛操 很是诱惑喜欢不要错过",
+        "word": "诱惑"
+      },
+      {
+        "name": "饥渴少妇爱吞精",
+        "word": "少妇"
+      },
+      {
+        "name": "极品可爱小萝莉的3P",
+        "word": "萝莉"
+      },
+      {
+        "name": "极品嫂子的诱惑-淑怡",
+        "word": "诱惑"
+      },
+      {
+        "name": "极品外围170御姐范 肤白貌美大长腿",
+        "word": "御姐"
+      },
+      {
+        "name": "精东影业JDKR027自慰室友",
+        "word": "自慰"
+      },
+      {
+        "name": "精东影业JDYA018委屈少妇的NTR复仇",
+        "word": "少妇"
+      },
+      {
+        "name": "酒店私拍各种露点自慰极致诱惑",
+        "word": "诱惑"
+      },
+      {
+        "name": "可爱萝莉萌白酱情趣服自慰可爱",
+        "word": "萝莉"
+      },
+      {
+        "name": "可爱萝莉cosplay翘臀等你插",
+        "word": "萝莉"
+      },
+      {
+        "name": "萝莉淋浴自慰",
+        "word": "萝莉"
+      },
+      {
+        "name": "萝莉租客不愿交房租主动穿上开档黑丝引诱房东",
+        "word": "萝莉"
+      },
+      {
+        "name": "美腿高跟少妇背枪很不错",
+        "word": "少妇"
+      },
+      {
+        "name": "蜜桃传媒PMC377轮操少妇带儿子破处",
+        "word": "少妇"
+      },
+      {
+        "name": "蜜桃传媒PMC383催眠师操了大胸少妇",
+        "word": "少妇"
+      },
+      {
+        "name": "蜜桃传媒PME019外卖员为钱跪舔少妇小穴",
+        "word": "少妇"
+      },
+      {
+        "name": "蜜桃传媒PME032饥渴少妇硬上表哥",
+        "word": "少妇"
+      },
+      {
+        "name": "日本街道透明玻璃窗前自慰",
+        "word": "自慰"
+      },
+      {
+        "name": "世纪杯足球宝贝主题的情趣诱惑-小蜜",
+        "word": "诱惑"
+      },
+      {
+        "name": "天美传媒TMBC019黑丝后妈的美腿诱惑",
+        "word": "诱惑"
+      },
+      {
+        "name": "天美传媒TMP0084嫂子的诱惑",
+        "word": "诱惑"
+      },
+      {
+        "name": "新年情趣制服诱惑-半雪",
+        "word": "诱惑"
+      },
+      {
+        "name": "星空传媒XKTC031帮同事勾引少妇没想到却是自已被绿了",
+        "word": "少妇"
+      },
+      {
+        "name": "一大早再干小少妇蜂腰翘臀!",
+        "word": "少妇"
+      },
+      {
+        "name": "诱惑的姐姐1",
+        "word": "诱惑"
+      },
+      {
+        "name": "浴缸极致诱惑无限的欲望被释放-美酱",
+        "word": "诱惑"
+      },
+      {
+        "name": "在家自慰被弟弟发现接着狂干我",
+        "word": "自慰"
+      },
+      {
+        "name": "自慰的时候被邻居发现",
+        "word": "自慰"
+      },
+      {
+        "name": "自慰的时候被邻居发现",
+        "word": "自慰"
+      },
+      {
+        "name": "AARM-156 隔着长裤自慰",
+        "word": "自慰"
+      },
+      {
+        "name": "ADN-462 意外看到公公自慰-三宫椿",
+        "word": "自慰"
+      },
+      {
+        "name": "DASS-112 诱惑已婚按摩师-黒川すみれ",
+        "word": "诱惑"
+      },
+      {
+        "name": "DVAJ-609 坚挺的Icup的诱惑力-有岡みう",
+        "word": "诱惑"
+      },
+      {
+        "name": "FSOG-077萝莉妹妹酒后失身",
+        "word": "萝莉"
+      },
+      {
+        "name": "IPTD-705 帮助你自慰-希志あいの",
+        "word": "自慰"
+      },
+      {
+        "name": "IPX-460-CN 讓我使出全力協助您自慰 深田詠美",
+        "word": "自慰"
+      },
+      {
+        "name": "JVID《情趣红娘自慰成癮》",
+        "word": "自慰"
+      },
+      {
+        "name": "JVID《情趣红娘自慰成癮》",
+        "word": "自慰"
+      },
+      {
+        "name": "KBI-098 优质的自慰辅助工具-松岡すず",
+        "word": "自慰"
+      },
+      {
+        "name": "MCY-0177双薪加巨屌的加班福利-玥可岚",
+        "word": "福利"
+      },
+      {
+        "name": "MIMK-112 深夜的便利店店员-乙アリス",
+        "word": "深夜"
+      },
+      {
+        "name": "MSD-008/出轨的妖艳少妇",
+        "word": "少妇"
+      },
+      {
+        "name": "MSD-026/奥运迷妹小少妇",
+        "word": "少妇"
+      },
+      {
+        "name": "MSD-088/表姐的诱惑",
+        "word": "诱惑"
+      },
+      {
+        "name": "MSD-113/爽操少妇喷白浆",
+        "word": "少妇"
+      },
+      {
+        "name": "MSD-123/黑丝御姐温情榨精",
+        "word": "御姐"
+      },
+      {
+        "name": "MSD-123黑丝御姐温情榨精",
+        "word": "御姐"
+      },
+      {
+        "name": "MSD-127/黑丝少妇吞白精",
+        "word": "少妇"
+      },
+      {
+        "name": "PS-026大阪远征关西少妇情感指导",
+        "word": "少妇"
+      },
+      {
+        "name": "QQOG-028极品尤物情趣诱惑-冉冉学姐",
+        "word": "诱惑"
+      },
+      {
+        "name": "QQOG-041萝莉同桌跟我在床上补习",
+        "word": "萝莉"
+      },
+      {
+        "name": "sawy322Cos日漫甜味少妇",
+        "word": "少妇"
+      },
+      {
+        "name": "STARS-772 嫂子的诱惑-千鶴えま",
+        "word": "诱惑"
+      },
+      {
+        "name": "STCV-244 把超过10公斤的M罩杯御姐全部脱光",
+        "word": "御姐"
+      }
+    ],
+    "ratio": 0.0726,
+    "verdict": "adult",
+    "error": "",
+    "sample": [
+      "-東京熱激情串起專刊！",
+      "-夫婦げんかで家出してきた妊活中の義姉さんにこっそり中出しした僕！",
+      "-可愛い笑顔が快感に！",
+      "-両穴を餌に誘惑してくる近所の奥さん！",
+      "-流出版-吉澤明步無碼流出2！",
+      "-流出版-瀧本梨絵 ③無碼流出！",
+      "-流出版-いつでも挿れ放題な催眠！",
+      "-趣味はSEX！",
+      "-全身敏感体質のキャンギャルEカップ！",
+      "-視線を感じるコンプレックスの大きなお尻！"
+    ]
+  },
+  "https://epg.pw/test_channels.m3u": {
+    "url": "https://epg.pw/test_channels.m3u",
+    "total": 1872,
+    "hits": [],
+    "weak_hits": [],
+    "ratio": 0.0,
+    "verdict": "clean",
+    "error": "",
+    "sample": [
+      "[SD]pink movies",
+      "[HD]shemaroo josh",
+      "[HD]wayanad vision movies",
+      "[SD]tv 100",
+      "[HD]tv 100",
+      "[SD]magnificent movies network",
+      "[SD]rtl gold",
+      "[BD]russia-1",
+      "[BD]russia-1",
+      "[VGA]24 horas"
+    ]
+  },
+  "https://gh-proxy.org/raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u": {
+    "url": "https://gh-proxy.org/raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u",
+    "total": 373,
+    "hits": [],
+    "weak_hits": [],
+    "ratio": 0.0,
+    "verdict": "clean",
+    "error": "",
+    "sample": [
+      "1994年春晚",
+      "1995年春晚",
+      "1996年春晚",
+      "2000年春晚",
+      "2001年春晚",
+      "2002年春晚",
+      "2003年春晚",
+      "2004年春晚",
+      "2005年春晚",
+      "2006年春晚"
+    ]
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/wwb521/live/main/tv.m3u": {
+    "url": "https://gh-proxy.com/https://raw.githubusercontent.com/wwb521/live/main/tv.m3u",
+    "total": 140,
+    "hits": [],
+    "weak_hits": [],
+    "ratio": 0.0,
+    "verdict": "clean",
+    "error": "",
+    "sample": [
+      "CCTV1",
+      "CCTV2",
+      "CCTV2",
+      "CCTV2",
+      "CCTV3",
+      "CCTV3",
+      "CCTV3",
+      "CCTV3",
+      "CCTV4",
+      "CCTV4"
+    ]
+  },
+  "https://epg.pw/test_channels_taiwan.m3u": {
+    "url": "https://epg.pw/test_channels_taiwan.m3u",
+    "total": 61,
+    "hits": [],
+    "weak_hits": [],
+    "ratio": 0.0,
+    "verdict": "clean",
+    "error": "",
+    "sample": [
+      "[HD]bbc earth",
+      "[BD]bbc earth us",
+      "[BD]happy channel",
+      "[BD]desi channel",
+      "[VGA]concert channel",
+      "[BD]channel 16",
+      "[BD]knesset channel",
+      "[BD]economy channel",
+      "[BD]karaoke channel",
+      "[SD]light channel"
+    ]
+  },
+  "https://445569.pages.dev/https://raw.githubusercontent.com/nigelhayes11/temp/refs/heads/main/MAN%20NORMAL%20TV%202025.m3u": {
+    "url": "https://445569.pages.dev/https://raw.githubusercontent.com/nigelhayes11/temp/refs/heads/main/MAN%20NORMAL%20TV%202025.m3u",
+    "total": 57,
+    "hits": [],
+    "weak_hits": [],
+    "ratio": 0.0,
+    "verdict": "clean",
+    "error": "",
+    "sample": [
+      "[AUT 1] Austria Vienna vs LASK Linz | English (STRMGATE)",
+      "[Austria Bundesliga] LASK vs Austria Vienna (FAWA)",
+      "[BEL 1] KVC Westerlo vs Club Brugge | English (STRMGATE)",
+      "[Belgium Challenger Pro League] Dender vs Lierse (FAWA)",
+      "[Belgium Pro League] Club Brugge vs Westerlo (FAWA)",
+      "[Bosnia and Herzegovina Premier League] FK Sarajevo vs Celik Zenica (FAWA)",
+      "[Bulgaria Cup] Lokomotiv Gorna vs Botev Plovdiv (FAWA)",
+      "[Bundesliga] Bayern Munich vs TSG Hoffenheim | English (STRMGATE)",
+      "[Dutch Eredivisie] AZ Alkmaar vs NEC Nijmegen (FAWA)",
+      "[ESP 2] Girona vs Granada | English (STRMGATE)"
+    ]
+  },
+  "https://file.icve.com.cn/file_doc/220/1003/370FAE41BD301F89BA1FCD6FDB8D5BD6.m3u": {
+    "url": "https://file.icve.com.cn/file_doc/220/1003/370FAE41BD301F89BA1FCD6FDB8D5BD6.m3u",
+    "total": 1352,
+    "hits": [],
+    "weak_hits": [
+      {
+        "name": "答疑解惑，新粉福利免1",
+        "word": "福利"
+      },
+      {
+        "name": "福利大漏！满1件送小礼物～～",
+        "word": "福利"
+      },
+      {
+        "name": "福利",
+        "word": "福利"
+      },
+      {
+        "name": "深夜飞机",
+        "word": "深夜"
+      }
+    ],
+    "ratio": 0.0,
+    "verdict": "clean",
+    "error": "",
+    "sample": [
+      "2026-07-24 21:20:55",
+      "4K60PSDR-H264-AAC测试",
+      "4K60PHLG-HEVC-EAC3测试",
+      "be一下",
+      "咦！有女仆喵！",
+      "为我点亮你的应援棒",
+      "回应一下最近的节奏",
+      "极品尤物！！！！！！！",
+      "吃货天花板，全网超难杀死的男人！",
+      "圣杯战争"
+    ]
+  },
+  "https://file.icve.com.cn/file_doc/946/41/ECB0A5FBED1D8C4D4E049E95DB9F756F.m3u": {
+    "url": "https://file.icve.com.cn/file_doc/946/41/ECB0A5FBED1D8C4D4E049E95DB9F756F.m3u",
+    "total": 1257,
+    "hits": [],
+    "weak_hits": [
+      {
+        "name": "小萝莉爱爱",
+        "word": "萝莉"
+      },
+      {
+        "name": "深夜悦读",
+        "word": "深夜"
+      },
+      {
+        "name": "深夜悦读",
+        "word": "深夜"
+      },
+      {
+        "name": "重口味爱好者",
+        "word": "重口"
+      }
+    ],
+    "ratio": 0.0,
+    "verdict": "clean",
+    "error": "",
+    "sample": [
+      "2026-07-24 21:19:53",
+      "4K60PSDR-H264-AAC测试",
+      "4K60PHLG-HEVC-EAC3测试",
+      "周星星",
+      "新橙記Orange丶",
+      "视觉-秦VV",
+      "武林萌主唐小姐",
+      "艾莉",
+      "Mr-傀儡",
+      "婧婧丶"
+    ]
+  },
+  "https://douyu.445569.xyz/live.m3u": {
+    "url": "https://douyu.445569.xyz/live.m3u",
+    "total": 1199,
+    "hits": [],
+    "weak_hits": [
+      {
+        "name": "汤圆欧欧-艾欧尼亚一级保护乖乖",
+        "word": "一级"
+      },
+      {
+        "name": "鱼玥一知鸢予你-深夜收容站",
+        "word": "深夜"
+      },
+      {
+        "name": "清风致幻z-【宝石萝莉】萌新争取活过一伯天~",
+        "word": "萝莉"
+      }
+    ],
+    "ratio": 0.0,
+    "verdict": "clean",
+    "error": "",
+    "sample": [
+      "轰轰仔-轰轰：757团播 day8",
+      "地下城与勇士手游官方-DNFU嘉年华直播盛典，玩点新动作！",
+      "pigff-PUBG全新版本现已开启，",
+      "我叫鬼鬼呀-山林从不向四季起誓&nbsp;枯荣随缘",
+      "叶子户外-成都拿快递盲盒",
+      "若若跑的贼快-和平集市热卖中",
+      "邦Sa-大师局硬核指挥！专业团队冲分教学！",
+      "鹿小鸣l-龙人练习生巅峰赛冲冲冲 10040721",
+      "甜星kitty-周一愉快吖",
+      "757户外-非常757女团 S11 龙门-灵脉重聚"
+    ]
+  },
+  "https://445569.pages.dev/https://raw.githubusercontent.com/pan8664716/MultiLive/main/output/bilibili_live.m3u": {
+    "url": "https://445569.pages.dev/https://raw.githubusercontent.com/pan8664716/MultiLive/main/output/bilibili_live.m3u",
+    "total": 1016,
+    "hits": [],
+    "weak_hits": [
+      {
+        "name": "乱斗博士阿信-一陪四 深夜小播一会儿",
+        "word": "深夜"
+      },
+      {
+        "name": "豫一剑の1200分剑圣-一级入侵打法，1200分剑圣野区教学",
+        "word": "一级"
+      },
+      {
+        "name": "西瓜牛奶拿铁-免费福利设备带做监狱标杆",
+        "word": "福利"
+      },
+      {
+        "name": "Anyu-安屿-杂口！（极品御姐音）",
+        "word": "御姐"
+      },
+      {
+        "name": "wodwd-不是wdnmd--深空当铺，极致难度，专家裸男开",
+        "word": "裸"
+      },
+      {
+        "name": "晕晕晕了a-甜心教主唱粤语歌？",
+        "word": "甜心"
+      },
+      {
+        "name": "甜心-Honey_-听说今天可御又可甜，，，",
+        "word": "甜心"
+      },
+      {
+        "name": "甜心小彤o-河北清纯天花板井川里予",
+        "word": "甜心"
+      }
+    ],
+    "ratio": 0.0,
+    "verdict": "warn",
+    "error": "",
+    "sample": [
+      "梁检-联盟出击",
+      "老实憨厚的笑笑-德云色 韩服暴力炸十点组排",
+      "温翎Lucine-连败退舰2=3",
+      "咸鱼游荡在草原儿-我拒绝失败，但少数服从多数",
+      "yyyy源源源源源-101上分",
+      "小艾酱i-沉浸跑刀",
+      "binbck-用户25707760的直播间",
+      "流水映行云-bilibili主播的直播间",
+      "Kaisa联盟助手-打会海斗",
+      "路痴三七-联盟！"
+    ]
+  },
+  "https://file.icve.com.cn/file_doc/254/346/3FB56B2C49DF92B3252352FBE5CD00F1.m3u": {
+    "url": "https://file.icve.com.cn/file_doc/254/346/3FB56B2C49DF92B3252352FBE5CD00F1.m3u",
+    "total": 949,
+    "hits": [],
+    "weak_hits": [],
+    "ratio": 0.0,
+    "verdict": "clean",
+    "error": "",
+    "sample": [
+      "2026-07-24 21:19:58",
+      "4K60PSDR-H264-AAC测试",
+      "4K60PHLG-HEVC-EAC3测试",
+      "橙記Orange丶",
+      "电视剧僵尸约会",
+      "小毅主播e",
+      "奇光主播q",
+      "奇光主播e",
+      "铁甲影院",
+      "龍組队长天昊"
+    ]
+  },
+  "https://file.icve.com.cn/file_doc/178/700/2C9AF1F98DBC1523826C0CD4DA8D8947.m3u": {
+    "url": "https://file.icve.com.cn/file_doc/178/700/2C9AF1F98DBC1523826C0CD4DA8D8947.m3u",
+    "total": 594,
+    "hits": [],
+    "weak_hits": [
+      {
+        "name": "回家的诱惑",
+        "word": "诱惑"
+      },
+      {
+        "name": "了不起的萝莉小玲",
+        "word": "萝莉"
+      }
+    ],
+    "ratio": 0.0,
+    "verdict": "clean",
+    "error": "",
+    "sample": [
+      "2026-04-17 20:59:47",
+      "4K60PSDR-H264-AAC测试",
+      "4K60PHLG-HEVC-EAC3测试",
+      "超精彩武打场景",
+      "举起手来-惊险抗日",
+      "读心神探",
+      "夏洛特烦恼-国内电影-喜剧",
+      "漫威十年老粉福利来了",
+      "地下交通站",
+      "�逋鞠盗�-国产喜剧"
+    ]
+  },
+  "https://douyin.445569.xyz/live.m3u": {
+    "url": "https://douyin.445569.xyz/live.m3u",
+    "total": 215,
+    "hits": [],
+    "weak_hits": [],
+    "ratio": 0.0,
+    "verdict": "clean",
+    "error": "",
+    "sample": [
+      "觅渡Dzg - 上热门了吗？这么多人看！",
+      "乱斗副教授 - 新主播开播第一天",
+      "小甘甘甘（韩服第一） - 韩服2832分最高韩服第一，进来学习顶尖技术",
+      "斗地主龙腾 - 电一翡翠砖石局",
+      "王稳健233 - 海克斯乱斗走起",
+      "苏科大（下午一点开播） - 韩服2000分超级上单，恭喜blg夺冠！",
+      "强子奥拉夫 - 奥拉夫出暴击？？？三斧一个小朋友！",
+      "嘴神(海克斯大乱斗) - 海克斯乱斗控温大王，把把爽局",
+      "老龙女和粑粑人 - 今天是排位的人/.",
+      "凌凌漆（斗魂鸡王） - 是神还是区！斗魂竞技场单排带飞队友！"
+    ]
+  },
+  "https://gh-proxy.com/raw.githubusercontent.com/fuleishu/ceshi/refs/heads/main/aptv.m3u": {
+    "url": "https://gh-proxy.com/raw.githubusercontent.com/fuleishu/ceshi/refs/heads/main/aptv.m3u",
+    "total": 3542,
+    "hits": [],
+    "weak_hits": [
+      {
+        "name": "了不起的萝莉小玲",
+        "word": "萝莉"
+      },
+      {
+        "name": "深夜惊悚大片",
+        "word": "深夜"
+      },
+      {
+        "name": "裸眼3D",
+        "word": "裸"
+      },
+      {
+        "name": "裸眼3D2",
+        "word": "裸"
+      }
+    ],
+    "ratio": 0.0,
+    "verdict": "clean",
+    "error": "",
+    "sample": [
+      "请勿相信任何广告",
+      "请勿相信任何二维码",
+      "频道出现异常",
+      "可联系店主",
+      "亮剑",
+      "民兵葛二蛋",
+      "鹿鼎记",
+      "新鹿鼎记",
+      "三国演义",
+      "新三国演义"
+    ]
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/andywe0921-ops/iptvzbds2/main/%E7%9B%B4%E6%92%AD%E6%BA%901_zbds%E5%A4%AE%E8%A7%86%E5%8D%AB%E8%A7%86.m3u": {
+    "url": "https://gh-proxy.com/https://raw.githubusercontent.com/andywe0921-ops/iptvzbds2/main/%E7%9B%B4%E6%92%AD%E6%BA%901_zbds%E5%A4%AE%E8%A7%86%E5%8D%AB%E8%A7%86.m3u",
+    "total": 445,
+    "hits": [],
+    "weak_hits": [],
+    "ratio": 0.0,
+    "verdict": "clean",
+    "error": "",
+    "sample": [
+      "CCTV5",
+      "CCTV5+",
+      "CCTV8",
+      "CCTV12",
+      "CCTV13",
+      "CCTV15",
+      "CCTV16",
+      "CCTV17",
+      "CCTV怀旧剧场",
+      "CCTV第一剧场"
+    ]
+  },
+  "http://193.123.86.190:14888/TV/iptv.php": {
+    "url": "http://193.123.86.190:14888/TV/iptv.php",
+    "total": 222,
+    "hits": [],
+    "weak_hits": [],
+    "ratio": 0.0,
+    "verdict": "clean",
+    "error": "",
+    "sample": [
+      "CCTV1",
+      "CCTV1",
+      "CCTV2",
+      "CCTV2",
+      "CCTV3",
+      "CCTV3",
+      "CCTV4",
+      "CCTV4",
+      "CCTV4亚洲",
+      "CCTV4亚洲"
+    ]
+  },
+  "https://gh-proxy.org/https://raw.githubusercontent.com/wujiangliu/live-sources/refs/heads/main/%E5%85%A8%E7%90%83%E7%9B%B4%E6%92%AD.m3u": {
+    "url": "https://gh-proxy.org/https://raw.githubusercontent.com/wujiangliu/live-sources/refs/heads/main/%E5%85%A8%E7%90%83%E7%9B%B4%E6%92%AD.m3u",
+    "total": 11346,
+    "hits": [],
+    "weak_hits": [],
+    "ratio": 0.0,
+    "verdict": "clean",
+    "error": "",
+    "sample": [
+      "00s Replay",
+      "1+1 International",
+      "1+1 Marafon",
+      "1-2-3 TV (270p)",
+      "1Almere TV (720p)",
+      "1KZN TV",
+      "1Music Channel Hungary (576p)",
+      "1TV (720p)",
+      "1Twente TV (1080p)",
+      "002 Radio TV (720p)"
+    ]
+  },
+  "http://tv123.vvvv.ee/tv.m3u": {
+    "url": "http://tv123.vvvv.ee/tv.m3u",
+    "total": 3015,
+    "hits": [],
+    "weak_hits": [],
+    "ratio": 0.0,
+    "verdict": "clean",
+    "error": "",
+    "sample": [
+      "🔴 Canal 9 HD DK",
+      "🔴 DR 1 HD DK",
+      "🔴 DR 2 HD DK",
+      "🔴 See HD DK",
+      "🔴 TV2 Bornholm HD DK",
+      "🔴 TV2 HD DK",
+      "🔴 TV2 Sport HD DK",
+      "🔴 TV2 Sport X HD DK",
+      "🔴 TV3 Max HD DK",
+      "🔴 TV3 Puls HD DK"
+    ]
+  },
+  "https://cf.ddngo.space/dylive.m3u": {
+    "url": "https://cf.ddngo.space/dylive.m3u",
+    "total": 24,
+    "hits": [],
+    "weak_hits": [
+      {
+        "name": "河津SDS速购男装 · 羽绒服上新 专享福利",
+        "word": "福利"
+      }
+    ],
+    "ratio": 0.0,
+    "verdict": "clean",
+    "error": "",
+    "sample": [
+      "奥盛健身会馆(德信商厦)官方号 · 别在外面看了，都进来唠唠嗑啊",
+      "薄荷吻 · K了个Ti猫",
+      "烟台主持人惠姑娘《全国接单》 · 欢迎大家走进直播间～",
+      "河津SDS速购男装 · 羽绒服上新 专享福利",
+      "Öi · 新鲜现卤～马上出锅啦",
+      "耳沐忆心南阳店官方号 · 耳沐忆心南阳店官方号正在直播",
+      "刺玫 · 刺玫",
+      "明月 · YOYO正在直播",
+      "小奇🌟古筝⁵²⁷⁷ · 小奇🌟古筝⁵²⁷⁷正在直播",
+      "欭 惗 · 欭 惗正在直播"
+    ]
+  }
+}

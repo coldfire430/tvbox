@@ -49,6 +49,28 @@ SEED_CONFIGS = [
 MAX_SUB_CONFIGS = 60  # 多仓 urls.json 最多再展开多少个子仓，防止无限递归
 
 
+def _extra_seeds():
+    """
+    额外种子仓（scripts/find_seeds.py 探测出来的）。
+
+    原来 10 个种子仓展开到底只有 104 个 CMS 源，且**绝大多数是成人站** ——
+    无成人版因此只剩 2 个能用。池子太窄，必须扩。
+    这里追加一批公开的影视配置仓，其中 hebijunge 有 4979 个站、
+    Hululu007 有 489 个，足够筛出正经的影视源。
+    """
+    p = os.path.join(ROOT, "config", "extra_seeds.json")
+    if not os.path.exists(p):
+        return []
+    try:
+        import json as _json
+
+        with open(p, "r", encoding="utf-8") as f:
+            data = _json.load(f)
+        return [d["url"] for d in data if isinstance(d, dict) and d.get("url")]
+    except Exception:
+        return []
+
+
 # ------------------------------------------------------------------
 def _collect_from_config(cfg, cms, jars, lives, parses):
     """从一个 TVBox 配置字典里抽取所有可用地址。"""
@@ -110,16 +132,21 @@ def main():
 
     cms, jars, lives, parses = {}, {}, {}, {}
 
+    seeds = list(SEED_CONFIGS) + _extra_seeds()
+    # 去重且保持顺序
+    seen_seed = set()
+    seeds = [s for s in seeds if not (s in seen_seed or seen_seed.add(s))]
+
     print("[1/3] 拉取种子配置 …")
-    seed_objs = parallel_map(_fetch_config, SEED_CONFIGS, workers=10)
+    seed_objs = parallel_map(_fetch_config, seeds, workers=10)
     ok_seeds = 0
-    for url, (obj, err) in zip(SEED_CONFIGS, seed_objs):
+    for url, (obj, err) in zip(seeds, seed_objs):
         if isinstance(obj, dict):
             ok_seeds += 1
             _collect_from_config(obj, cms, jars, lives, parses)
         else:
             print("      拉取失败:", url, err or "")
-    print(f"      种子成功 {ok_seeds}/{len(SEED_CONFIGS)}")
+    print(f"      种子成功 {ok_seeds}/{len(seeds)}")
 
     print("[2/3] 展开多仓子仓 …")
     subs = [u for _, u in yields[:MAX_SUB_CONFIGS] if u.lower().startswith("http")]

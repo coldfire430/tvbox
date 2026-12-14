@@ -1,0 +1,652 @@
+{
+  "checked_at": "2026-12-14T15:59:28",
+  "target": "C:\\Users\\fanxy\\WorkBuddy\\2026-12-13-23-28-53\\tvbox\\config\\tvbox_clean.json",
+  "sites": [
+    {
+      "name": "影视综合站·直连",
+      "api": "http://jhysj.jiaheyy.top/api.php/provide/vod",
+      "class_hits": [],
+      "home_hits": [],
+      "search_hits": [],
+      "n_class": 7,
+      "n_home": 21,
+      "n_search": 21,
+      "verdict": "clean",
+      "error": "",
+      "sample": [
+        "危险心动",
+        "中央情报局2",
+        "治安官之乡2",
+        "金银岛2026",
+        "美国人质",
+        "法警小队2",
+        "寻踪者4",
+        "恋爱博士"
+      ]
+    },
+    {
+      "name": "影视资源站·直连",
+      "api": "https://bf.xoxowin86cisyap.com/api.php/provide/vod",
+      "class_hits": [],
+      "home_hits": [],
+      "search_hits": [],
+      "n_class": 48,
+      "n_home": 20,
+      "n_search": 20,
+      "verdict": "clean",
+      "error": "",
+      "sample": [
+        "首辅家的药膳小妻",
+        "大婚前状元悔婚,我改嫁摄政王扶摇直上",
+        "气运被换,废王爷靠倒霉蛋青云直上了",
+        "逆鳞为聘神嗣入怀",
+        "机灵小差役,我的徒弟是神君之女",
+        "秀女攻略",
+        "收徒无线返还,徒弟们矜持一点",
+        "穿成满级皇帝,我反手整顿朝堂"
+      ]
+    },
+    {
+      "name": "影视资源站(apibfzy)·直连",
+      "api": "https://apibfzy.com/api.php/provide/vod",
+      "class_hits": [],
+      "home_hits": [],
+      "search_hits": [],
+      "n_class": 48,
+      "n_home": 20,
+      "n_search": 20,
+      "verdict": "clean",
+      "error": "",
+      "sample": [
+        "首辅家的药膳小妻",
+        "大婚前状元悔婚,我改嫁摄政王扶摇直上",
+        "气运被换,废王爷靠倒霉蛋青云直上了",
+        "逆鳞为聘神嗣入怀",
+        "机灵小差役,我的徒弟是神君之女",
+        "秀女攻略",
+        "收徒无线返还,徒弟们矜持一点",
+        "穿成满级皇帝,我反手整顿朝堂"
+      ]
+    },
+    {
+      "name": "麒麟影视·直连",
+      "api": "https://qlys.cc/api.php/provide/vod",
+      "class_hits": [],
+      "home_hits": [],
+      "search_hits": [],
+      "n_class": 24,
+      "n_home": 20,
+      "n_search": 20,
+      "verdict": "clean",
+      "error": "",
+      "sample": [
+        "黑帮恋事多",
+        "好搭档2",
+        "古法小仙女专治不服",
+        "仙尊落凡尘，烟火护家人",
+        "一把屠刀，养出个省状元",
+        "文成传奇",
+        "她主规则",
+        "大富翁世界旅行4"
+      ]
+    },
+    {
+      "name": "母鸡资源站·直连",
+      "api": "https://mujiziyuan07.com/api.php/provide/vod",
+      "class_hits": [],
+      "home_hits": [],
+      "search_hits": [],
+      "n_class": 37,
+      "n_home": 20,
+      "n_search": 20,
+      "verdict": "clean",
+      "error": "",
+      "sample": [
+        "菲托·帕兹：歌中的世界",
+        "七色彩虹4",
+        "三年错付遇良人",
+        "牧神记",
+        "凡人修仙传",
+        "盲眼复仇",
+        "求救信号",
+        "特立独行"
+      ]
+    },
+    {
+      "name": "影视综合站(dd)·直连",
+      "api": "https://dd.jzcbed.xyz/api.php/provide/vod",
+      "class_hits": [],
+      "home_hits": [],
+      "search_hits": [],
+      "n_class": 6,
+      "n_home": 20,
+      "n_search": 20,
+      "verdict": "clean",
+      "error": "",
+      "sample": [
+        "第五名发家",
+        "风景这边独好",
+        "七根心简字幕助听版",
+        "哈哈哈哈哈第4季",
+        "夜玲珑",
+        "你好，我是警察",
+        "此刻的生活",
+        "提欧奥特曼"
+      ]
+    },
+    {
+      "name": "影视综合站(cmsyun2)·直连",
+      "api": "http://cmsyun2.qijiyun.vip/api.php/provide/vod",
+      "class_hits": [],
+      "home_hits": [],
+      "search_hits": [],
+      "n_class": 4,
+      "n_home": 20,
+      "n_search": 0,
+      "verdict": "clean",
+      "error": "",
+      "sample": [
+        "重生密碼",
+        "无声的回响",
+        "裙下之臣",
+        "两京十五日",
+        "多喜一家人",
+        "斗破苍穹剧场版 双帝之战​",
+        "宝珠",
+        "走马上任"
+      ]
+    },
+    {
+      "name": "太乙电影·直连",
+      "api": "https://ww96.taiee.xyz/api.php/provide/vod",
+      "class_hits": [],
+      "home_hits": [],
+      "search_hits": [],
+      "n_class": 4,
+      "n_home": 20,
+      "n_search": 3,
+      "verdict": "clean",
+      "error": "",
+      "sample": [
+        "哈哈哈哈哈 特别篇",
+        "宇宙闪烁请注意第二季",
+        "现在就出发 第四季",
+        "奔跑吧·大湾区篇",
+        "日落时分说爱你 第二季",
+        "火场追凶",
+        "无上神帝",
+        "逆天至尊"
+      ]
+    },
+    {
+      "name": "稀饭影视 XIFANYS·转码",
+      "api": "https://xifanys.com/api.php/provide/vod",
+      "class_hits": [],
+      "home_hits": [],
+      "search_hits": [],
+      "n_class": 5,
+      "n_home": 20,
+      "n_search": 20,
+      "verdict": "clean",
+      "error": "",
+      "sample": [
+        "上帝之城：斗争蔓延第二季",
+        "异能研究所第二季",
+        "有爱我们床上谈",
+        "认识的哥哥",
+        "惊人的星期六",
+        "反诈对决",
+        "岁岁沉香",
+        "天命在我手"
+      ]
+    },
+    {
+      "name": "影视资源站(zitv)·转码",
+      "api": "http://www.zitv.cc/api.php/provide/vod",
+      "class_hits": [],
+      "home_hits": [],
+      "search_hits": [],
+      "n_class": 22,
+      "n_home": 20,
+      "n_search": 20,
+      "verdict": "clean",
+      "error": "",
+      "sample": [
+        "茉莉花官吏传",
+        "樱笋",
+        "驯养守则",
+        "兄妹2026",
+        "夜樱家的大作战第二季",
+        "微醺大饭店1980s",
+        "认识的哥哥",
+        "弊家伙！有嘢唔见咗！"
+      ]
+    },
+    {
+      "name": "HG影视·转码",
+      "api": "https://hong.hgyx.vip/api.php/provide/vod",
+      "class_hits": [],
+      "home_hits": [],
+      "search_hits": [],
+      "n_class": 5,
+      "n_home": 20,
+      "n_search": 20,
+      "verdict": "clean",
+      "error": "",
+      "sample": [
+        "大事件2026",
+        "全民修仙世界",
+        "风景这边独好",
+        "胜意昭华",
+        "温特沃斯：中途之家",
+        "哈哈哈哈哈特别篇",
+        "第五名发家",
+        "日落时分说爱你2"
+      ]
+    }
+  ],
+  "lives": [
+    {
+      "name": "央视卫视·💕分享者直播3 (2624台)",
+      "url": "http://lisha521.dynv6.net.fh4u.org/tv.txt",
+      "total": 2624,
+      "hits": [],
+      "weak_hits": [],
+      "verdict": "clean",
+      "error": ""
+    },
+    {
+      "name": "央视卫视·线路4 (1619台)",
+      "url": "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/result.m3u",
+      "total": 1619,
+      "hits": [],
+      "weak_hits": [],
+      "verdict": "clean",
+      "error": ""
+    },
+    {
+      "name": "央视卫视·薄荷直播 (1288台)",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/wujiangliu/live-sources/refs/heads/main/bhmb.m3u",
+      "total": 1288,
+      "hits": [],
+      "weak_hits": [],
+      "verdict": "clean",
+      "error": ""
+    },
+    {
+      "name": "央视卫视·zbefine源 (1286台)",
+      "url": "https://cdn.gh-proxy.org/https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u",
+      "total": 1286,
+      "hits": [],
+      "weak_hits": [],
+      "verdict": "clean",
+      "error": ""
+    },
+    {
+      "name": "央视卫视·直播大全(suxuang) (1273台)",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/andywe0921-ops/iptvsuxuang/main/%E7%9B%B4%E6%92%AD%E6%BA%902_suxuang%E5%A4%A7%E5%85%A8.m3u",
+      "total": 1273,
+      "hits": [],
+      "weak_hits": [],
+      "verdict": "clean",
+      "error": ""
+    },
+    {
+      "name": "央视卫视·直播｜91电视（自动签名） (538台)",
+      "url": "https://cfg.m2027.icu/live91.m3u",
+      "total": 538,
+      "hits": [],
+      "weak_hits": [],
+      "verdict": "clean",
+      "error": ""
+    },
+    {
+      "name": "央视卫视·自动更新(guovin) (473台)",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/andywe0921-ops/iptvauto/main/%E7%9B%B4%E6%92%AD%E6%BA%903_guovin%E8%87%AA%E5%8A%A8.m3u",
+      "total": 473,
+      "hits": [],
+      "weak_hits": [],
+      "verdict": "clean",
+      "error": ""
+    },
+    {
+      "name": "央视卫视·直播｜1080P+高清（实测） (420台)",
+      "url": "https://cfg.m2027.icu/live1080.m3u",
+      "total": 420,
+      "hits": [],
+      "weak_hits": [],
+      "verdict": "clean",
+      "error": ""
+    },
+    {
+      "name": "央视卫视·IPTV4 (335台)",
+      "url": "https://gh-proxy.org/raw.githubusercontent.com/vbskycn/iptv/refs/heads/master/tv/iptv4.m3u",
+      "total": 335,
+      "hits": [],
+      "weak_hits": [],
+      "verdict": "clean",
+      "error": ""
+    },
+    {
+      "name": "央视卫视·niuber (264台)",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/niuber/iptv-api/refs/heads/master/output/iptv.m3u",
+      "total": 264,
+      "hits": [],
+      "weak_hits": [],
+      "verdict": "clean",
+      "error": ""
+    },
+    {
+      "name": "咪咕直播·移动咪咕 (124台)",
+      "url": "https://gh-proxy.org/https://github.com/jia070310/lemonTV/blob/main/iptv-fe.m3u",
+      "total": 124,
+      "hits": [],
+      "weak_hits": [],
+      "verdict": "clean",
+      "error": ""
+    },
+    {
+      "name": "咪咕直播·咪咕TV直播 (123台)",
+      "url": "http://www.52top.com.cn:678/downloads/migu.txt",
+      "total": 123,
+      "hits": [],
+      "weak_hits": [],
+      "verdict": "clean",
+      "error": ""
+    },
+    {
+      "name": "央视卫视·Kimentanm (120台)",
+      "url": "https://down.nigx.cn/raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u",
+      "total": 120,
+      "hits": [],
+      "weak_hits": [],
+      "verdict": "clean",
+      "error": ""
+    },
+    {
+      "name": "央视卫视·💕分享者直播4 (106台)",
+      "url": "http://lisha521.dynv6.net.fh4u.org/iptv.txt",
+      "total": 106,
+      "hits": [],
+      "weak_hits": [],
+      "verdict": "clean",
+      "error": ""
+    },
+    {
+      "name": "央视卫视·范明明 (82台)",
+      "url": "https://cdn.gh-proxy.org/https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/ipv6.m3u",
+      "total": 82,
+      "hits": [],
+      "weak_hits": [],
+      "verdict": "clean",
+      "error": ""
+    },
+    {
+      "name": "央视卫视·Summer-TV同款直播(iptv-api每日更新) (41台)",
+      "url": "https://gh.sixyin.com/https://raw.githubusercontent.com/10000ge10000/iptv-api/refs/heads/master/output/user_result.m3u",
+      "total": 41,
+      "hits": [],
+      "weak_hits": [],
+      "verdict": "clean",
+      "error": ""
+    },
+    {
+      "name": "央视卫视·有效期27年7月 (20台)",
+      "url": "http://m.szyyds.cn/api.php?token=8664f352657e8b13585bcf0f84fc3512",
+      "total": 20,
+      "hits": [],
+      "weak_hits": [],
+      "verdict": "clean",
+      "error": ""
+    },
+    {
+      "name": "央视卫视·🏀CCTV5·IPv4直连(NBA) (1台)",
+      "url": "https://cf.ddngo.space/cctv.m3u",
+      "total": 1,
+      "hits": [],
+      "weak_hits": [],
+      "verdict": "clean",
+      "error": ""
+    },
+    {
+      "name": "境外频道 (1872台)",
+      "url": "https://epg.pw/test_channels.m3u",
+      "total": 1872,
+      "hits": [],
+      "weak_hits": [],
+      "verdict": "clean",
+      "error": ""
+    },
+    {
+      "name": "境外频道·LIVE2 (373台)",
+      "url": "https://gh-proxy.org/raw.githubusercontent.com/TianmuTNT/iptv/main/iptv.m3u",
+      "total": 373,
+      "hits": [],
+      "weak_hits": [],
+      "verdict": "clean",
+      "error": ""
+    },
+    {
+      "name": "境外频道·LIVE_fan (140台)",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/wwb521/live/main/tv.m3u",
+      "total": 140,
+      "hits": [],
+      "weak_hits": [],
+      "verdict": "clean",
+      "error": ""
+    },
+    {
+      "name": "境外频道·台湾台 (61台)",
+      "url": "https://epg.pw/test_channels_taiwan.m3u",
+      "total": 61,
+      "hits": [],
+      "weak_hits": [],
+      "verdict": "clean",
+      "error": ""
+    },
+    {
+      "name": "境外频道·🍿土耳其TV直播 (57台)",
+      "url": "https://445569.pages.dev/https://raw.githubusercontent.com/nigelhayes11/temp/refs/heads/main/MAN%20NORMAL%20TV%202025.m3u",
+      "total": 57,
+      "hits": [],
+      "weak_hits": [],
+      "verdict": "clean",
+      "error": ""
+    },
+    {
+      "name": "B站直播 (1352台)",
+      "url": "https://file.icve.com.cn/file_doc/220/1003/370FAE41BD301F89BA1FCD6FDB8D5BD6.m3u",
+      "total": 1352,
+      "hits": [],
+      "weak_hits": [
+        {
+          "name": "答疑解惑，新粉福利免1",
+          "word": "福利"
+        },
+        {
+          "name": "福利大漏！满1件送小礼物～～",
+          "word": "福利"
+        },
+        {
+          "name": "福利",
+          "word": "福利"
+        },
+        {
+          "name": "深夜飞机",
+          "word": "深夜"
+        }
+      ],
+      "verdict": "clean",
+      "error": ""
+    },
+    {
+      "name": "虎牙直播·虎牙一起看 (1257台)",
+      "url": "https://file.icve.com.cn/file_doc/946/41/ECB0A5FBED1D8C4D4E049E95DB9F756F.m3u",
+      "total": 1257,
+      "hits": [],
+      "weak_hits": [
+        {
+          "name": "小萝莉爱爱",
+          "word": "萝莉"
+        },
+        {
+          "name": "深夜悦读",
+          "word": "深夜"
+        },
+        {
+          "name": "深夜悦读",
+          "word": "深夜"
+        },
+        {
+          "name": "重口味爱好者",
+          "word": "重口"
+        }
+      ],
+      "verdict": "clean",
+      "error": ""
+    },
+    {
+      "name": "斗鱼直播·☁云霄斗鱼直播 (1200台)",
+      "url": "https://douyu.445569.xyz/live.m3u",
+      "total": 1200,
+      "hits": [],
+      "weak_hits": [
+        {
+          "name": "汤圆欧欧-艾欧尼亚一级保护乖乖",
+          "word": "一级"
+        },
+        {
+          "name": "鱼玥一知鸢予你-深夜收容站",
+          "word": "深夜"
+        },
+        {
+          "name": "清风致幻z-【宝石萝莉】萌新争取活过一伯天~",
+          "word": "萝莉"
+        }
+      ],
+      "verdict": "clean",
+      "error": ""
+    },
+    {
+      "name": "斗鱼直播·斗鱼一起看 (949台)",
+      "url": "https://file.icve.com.cn/file_doc/254/346/3FB56B2C49DF92B3252352FBE5CD00F1.m3u",
+      "total": 949,
+      "hits": [],
+      "weak_hits": [],
+      "verdict": "clean",
+      "error": ""
+    },
+    {
+      "name": "YY直播·YY轮播 (594台)",
+      "url": "https://file.icve.com.cn/file_doc/178/700/2C9AF1F98DBC1523826C0CD4DA8D8947.m3u",
+      "total": 594,
+      "hits": [],
+      "weak_hits": [
+        {
+          "name": "回家的诱惑",
+          "word": "诱惑"
+        },
+        {
+          "name": "了不起的萝莉小玲",
+          "word": "萝莉"
+        }
+      ],
+      "verdict": "clean",
+      "error": ""
+    },
+    {
+      "name": "游戏直播·☁云霄抖音直播 (214台)",
+      "url": "https://douyin.445569.xyz/live.m3u",
+      "total": 217,
+      "hits": [],
+      "weak_hits": [
+        {
+          "name": "徐水导氮教育/12.12省考开课~ - 各部门工作内容➕福利待遇分析",
+          "word": "福利"
+        }
+      ],
+      "verdict": "clean",
+      "error": ""
+    },
+    {
+      "name": "综合直播·超清测试 (3542台)",
+      "url": "https://gh-proxy.com/raw.githubusercontent.com/fuleishu/ceshi/refs/heads/main/aptv.m3u",
+      "total": 3542,
+      "hits": [],
+      "weak_hits": [
+        {
+          "name": "了不起的萝莉小玲",
+          "word": "萝莉"
+        },
+        {
+          "name": "深夜惊悚大片",
+          "word": "深夜"
+        },
+        {
+          "name": "裸眼3D",
+          "word": "裸"
+        },
+        {
+          "name": "裸眼3D2",
+          "word": "裸"
+        }
+      ],
+      "verdict": "clean",
+      "error": ""
+    },
+    {
+      "name": "影视轮播·央视卫视(zbds) (445台)",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/andywe0921-ops/iptvzbds2/main/%E7%9B%B4%E6%92%AD%E6%BA%901_zbds%E5%A4%AE%E8%A7%86%E5%8D%AB%E8%A7%86.m3u",
+      "total": 445,
+      "hits": [],
+      "weak_hits": [],
+      "verdict": "clean",
+      "error": ""
+    },
+    {
+      "name": "综合直播 (222台)",
+      "url": "http://193.123.86.190:14888/TV/iptv.php",
+      "total": 222,
+      "hits": [],
+      "weak_hits": [],
+      "verdict": "clean",
+      "error": ""
+    },
+    {
+      "name": "全球直播 (11346台)",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/wujiangliu/live-sources/refs/heads/main/%E5%85%A8%E7%90%83%E7%9B%B4%E6%92%AD.m3u",
+      "total": 11346,
+      "hits": [],
+      "weak_hits": [],
+      "verdict": "clean",
+      "error": ""
+    },
+    {
+      "name": "♒TV123 (3015台)",
+      "url": "http://tv123.vvvv.ee/tv.m3u",
+      "total": 3025,
+      "hits": [],
+      "weak_hits": [],
+      "verdict": "clean",
+      "error": ""
+    },
+    {
+      "name": "🫘抖音直播(实时热门) (15台)",
+      "url": "https://cf.ddngo.space/dylive.m3u",
+      "total": 19,
+      "hits": [],
+      "weak_hits": [],
+      "verdict": "clean",
+      "error": ""
+    }
+  ],
+  "summary": {
+    "site_clean": 11,
+    "site_adult": 0,
+    "site_unknown": 0,
+    "live_clean": 35,
+    "live_adult": 0,
+    "live_warn": 0,
+    "live_unknown": 0
+  }
+}

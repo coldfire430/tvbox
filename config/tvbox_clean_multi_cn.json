@@ -1,0 +1,12 @@
+{
+  "urls": [
+    {
+      "name": "自建·无成人·全量",
+      "url": "./tvbox_clean.json"
+    },
+    {
+      "name": "自建·无成人·精简",
+      "url": "./tvbox_clean_top.json"
+    }
+  ]
+}

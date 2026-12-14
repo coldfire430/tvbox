@@ -212,18 +212,43 @@ def main():
         probe = json.load(f)
 
     alive = [u for u, r in (probe.get("cms") or {}).items() if r.get("status") == "alive"]
-    print(f"[1/2] 抓取 {len(alive)} 个存活站点的名字 …")
 
-    results = parallel_values(fetch_name, alive, workers=8, default=("", "domain", ""))
+    # 干净池的源在主探测里常被限流判成 unknown，所以没进 names.json。
+    # 但无成人版要用它们 —— 这里额外补一轮，名字写进同一个文件。
+    clean_alive = []
+    clean_probe_path = os.path.join(CFG, "probe_clean.json")
+    if os.path.exists(clean_probe_path):
+        with open(clean_probe_path, "r", encoding="utf-8") as f:
+            cp = json.load(f)
+        clean_alive = [
+            u for u, r in (cp.get("cms") or {}).items() if r.get("status") == "alive"
+        ]
+
+    targets = list(alive)
+    for u in clean_alive:
+        if u not in targets:
+            targets.append(u)
+
+    # 已有的名字保留，不重复抓
+    names_path = os.path.join(CFG, "names.json")
     names = {}
-    stat = {}
-    for url, (name, src, sig) in zip(alive, results):
-        names[url] = {"name": name, "source": src, "ok": src != "domain", "sig": sig}
-        stat[src] = stat.get(src, 0) + 1
-    print("      来源分布:", stat)
+    if os.path.exists(names_path):
+        with open(names_path, "r", encoding="utf-8") as f:
+            names = json.load(f)
+
+    todo = [u for u in targets if u not in names]
+    print(f"[1/2] 抓取 {len(todo)} 个站点名（共 {len(targets)} 个目标，已有 {len(names)} 个）…")
+
+    if todo:
+        results = parallel_values(fetch_name, todo, workers=8, default=("", "domain", ""))
+        stat = {}
+        for url, (name, src, sig) in zip(todo, results):
+            names[url] = {"name": name, "source": src, "ok": src != "domain", "sig": sig}
+            stat[src] = stat.get(src, 0) + 1
+        print("      来源分布:", stat)
 
     print("[2/2] 写入 config/names.json")
-    save_json_file(os.path.join(CFG, "names.json"), names)
+    save_json_file(names_path, names)
 
     seen = {}
     for url, info in names.items():
