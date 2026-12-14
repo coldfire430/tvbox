@@ -34,6 +34,9 @@ FILES = [
     "tvbox_top.json",
     "tvbox_multi.json",
     "tvbox_multi_cn.json",
+    "tvbox_clean.json",
+    "tvbox_clean_top.json",
+    "tvbox_clean_multi_cn.json",
 ]
 
 
@@ -48,9 +51,9 @@ def local_ip():
         s.close()
 
 
-def read_lines():
+def read_lines(multi="config/tvbox_multi_cn.json"):
     """读取多仓降级配置里的线路列表（这些是各单仓文件的取用地址）。"""
-    p = os.path.join(CFG, "tvbox_multi_cn.json")
+    p = os.path.join(CFG, os.path.basename(multi))
     if not os.path.exists(p):
         return []
     try:
@@ -59,14 +62,14 @@ def read_lines():
         return []
 
 
-def read_meta():
+def read_meta(name="订阅地址.json"):
     """
     读取订阅地址元信息。
     区分两种地址：
       · 入口地址（primary）= 多仓配置**自身**的地址 → 盒子上填这个
       · 内容线路（content_lines）= 多仓配置**里面**列的各单仓地址
     """
-    p = os.path.join(CFG, "订阅地址.json")
+    p = os.path.join(CFG, name)
     if not os.path.exists(p):
         return {}
     try:
@@ -93,6 +96,14 @@ README = """\
 
     这条地址背后有多条线路（{N_LINES} 条），
     播放器会按顺序自动尝试，第一条通的自动生效，不用管 GitHub 通不通。
+
+  ▶ 给家里孩子看 / 不想要成人内容，用「无成人版」（源站实测零成人内容）
+
+{CLEAN_CN}
+
+    这条背后有 {N_CLEAN_LINES} 条线路，同样自动降级。
+    无成人版的源会少一些（{N_CLEAN_SITES} 个站），但每个都逐条验过：
+    分类名、首页标题、搜索结果、直播频道名，全零命中。
 
   ▶ 临时用（同一 Wi-Fi，电脑开机时有效）
 
@@ -155,6 +166,7 @@ def main():
 
     lines = read_lines()
     meta = read_meta()
+    clean_meta = read_meta("订阅地址-无成人版.json")
     ip = local_ip()
     port = 8000
     lan_url = f"http://{ip}:{port}/tvbox.json"
@@ -165,14 +177,28 @@ def main():
     entries = meta.get("entries") or []
     entry_url = meta.get("primary") or (entries[0]["url"] if entries else "")
 
+    clean_entries = clean_meta.get("entries") or []
+    clean_entry_url = clean_meta.get("primary") or (
+        clean_entries[0]["url"] if clean_entries else ""
+    )
+
     d = json.load(open(os.path.join(CFG, "tvbox.json"), encoding="utf-8"))
     n_lives = len(d.get("lives", []))
+    clean_file = os.path.join(CFG, "tvbox_clean.json")
+    n_clean_sites = 0
+    if os.path.exists(clean_file):
+        n_clean_sites = len(
+            json.load(open(clean_file, encoding="utf-8")).get("sites", [])
+        )
 
     with open(os.path.join(OUT, "README.txt"), "w", encoding="utf-8") as fh:
         fh.write(
             README.format(
                 LAN_URL=lan_url,
                 LAN_CN=entry_url or lan_cn,
+                CLEAN_CN=clean_entry_url or "（还没跑 publish.py）",
+                N_CLEAN_LINES=len(clean_entries) or len(read_lines("config/tvbox_clean_multi_cn.json")),
+                N_CLEAN_SITES=n_clean_sites,
                 TOP_URL=top_url,
                 N_LINES=len(entries) or len(lines),
                 N_LIVES=n_lives,
@@ -192,6 +218,18 @@ def main():
         fh.write("\n\n【多仓配置内部的内容线路】—— 上面那条拉下来后，播放器自己会试这些：\n\n")
         for i, u in enumerate(lines, 1):
             fh.write(f"  {i:>2}. {u['name']}\n      {u['url']}\n")
+
+        if clean_entries:
+            fh.write("\n\n" + "=" * 68 + "\n")
+            fh.write("  无成人版订阅地址（源站实测零成人内容）\n")
+            fh.write("=" * 68 + "\n\n")
+            fh.write("  给家里孩子看用这条，和上面那条**分开填**：\n\n")
+            for i, e in enumerate(clean_entries, 1):
+                fh.write(f"  {i:>2}. {e['name']}\n      {e['url']}\n")
+            fh.write("\n  内部内容线路：\n\n")
+            for i, u in enumerate(read_lines("config/tvbox_clean_multi_cn.json"), 1):
+                fh.write(f"  {i:>2}. {u['name']}\n      {u['url']}\n")
+
         fh.write("\n\n【局域网】电脑和盒子连同一个 Wi-Fi 时用（电脑要开着）：\n\n")
         fh.write(f"  全量  {lan_url}\n")
         fh.write(f"  精简  {top_url}\n")

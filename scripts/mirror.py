@@ -63,9 +63,12 @@ GITHUB_TEMPLATES = [
 ]
 
 # Gitee 是国内原生平台，实测 raw 直链最快且最稳。
+#
+# 注意：这里**不能**再挂一条硬编码 master 的「备用分支」——
+# 本仓库固定用 main 分支，raw/master 永远是 404，
+# 留在降级列表里只会让播放器白白多试一次。
 GITEE_TEMPLATES = [
     ("Gitee·raw", 0, "https://gitee.com/{u}/{r}/raw/{b}/{p}"),
-    ("Gitee·raw(备用分支)", 2, "https://gitee.com/{u}/{r}/raw/master/{p}"),
 ]
 
 # 「入口」线路单独定义 —— 入口是**多仓配置自身**的地址，播放器只填这一条。
@@ -80,6 +83,14 @@ ENTRY_TEMPLATES = [
     ("jsDelivr·Gcore", 2, "https://gcore.jsdelivr.net/gh/{u}/{r}@{b}/{p}"),
     ("GitHub·直连", 3, "https://raw.githubusercontent.com/{u}/{r}/{b}/{p}"),
     ("GitHub代理·gh-proxy", 4, "https://gh-proxy.com/https://raw.githubusercontent.com/{u}/{r}/{b}/{p}"),
+]
+
+# Gitee 仓库的入口必须用 Gitee 自己的地址。
+# 之前这里错用了 ENTRY_TEMPLATES（全是 jsDelivr+GitHub 域名），
+# 于是给 Gitee 仓库生成了 jsdelivr.net/gh/<gitee用户名>/… 这种
+# 根本不存在的 GitHub 仓库地址 —— 盒子上填进去必然 404。
+GITEE_ENTRY_TEMPLATES = [
+    ("Gitee·raw", 0, "https://gitee.com/{u}/{r}/raw/{b}/{p}"),
 ]
 
 
@@ -173,9 +184,10 @@ class Repo:
     def entry_lines(self, path=None):
         """入口线路（多仓配置自身的多条取用地址）。"""
         path = path or self.path
+        templates = GITEE_ENTRY_TEMPLATES if self.kind == "gitee" else ENTRY_TEMPLATES
         return [
             (label, tpl.format(u=self.user, r=self.name, b=self.branch, p=path), tier)
-            for label, tier, tpl in ENTRY_TEMPLATES
+            for label, tier, tpl in templates
         ]
 
     def first_entry(self, path=None):
@@ -320,6 +332,10 @@ def build_meta(repos, multi_path="config/tvbox_multi_cn.json"):
       · 多仓配置**里面**列的是各个 tvbox.json 的取用地址（内容线路）
       · 盒子上要填的是多仓配置**自身**的地址（入口线路）
     两者不是一回事，这里把入口地址单独列出来。
+
+    content_lines 直接读**已生成的多仓配置**，而不是重新用模板推导 ——
+    因为 build_multi 会把被平台拦截（451）的线路剔除，
+    重新推导会把那些死线路又塞回清单里。
     """
     entries = []
     for repo in repos:
@@ -333,14 +349,26 @@ def build_meta(repos, multi_path="config/tvbox_multi_cn.json"):
                 }
             )
     entries.sort(key=lambda e: e["tier"])
-    return {
-        "primary": entries[0]["url"] if entries else "",
-        "entries": entries,
-        "content_lines": [
+
+    content_lines = []
+    mp = os.path.join(CFG, os.path.basename(multi_path))
+    if os.path.exists(mp):
+        try:
+            with open(mp, "r", encoding="utf-8") as fh:
+                content_lines = json.load(fh).get("urls") or []
+        except Exception:  # noqa: BLE001
+            content_lines = []
+    if not content_lines:
+        content_lines = [
             {"name": f"{r.kind}·{lbl}", "url": u}
             for r in repos
             for lbl, u, _t in r.lines("config/tvbox.json")
-        ],
+        ]
+
+    return {
+        "primary": entries[0]["url"] if entries else "",
+        "entries": entries,
+        "content_lines": content_lines,
     }
 
 

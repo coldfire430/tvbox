@@ -49,6 +49,7 @@ PAYLOAD = (
     "tvbox_clean_top.json",
     "tvbox_clean_multi_cn.json",
     "订阅地址.json",
+    "订阅地址-无成人版.json",
 )
 
 # 无成人版的三件套（存在才发）
@@ -265,6 +266,12 @@ def gen_multi_clean(repos):
     obj = write_multi(out, lines, probe=rows, keep_all=True)
     print()
     print(f"  ✅ 无成人版多仓配置：config/tvbox_clean_multi_cn.json（{len(obj['urls'])} 条线路）")
+
+    # 无成人版的订阅地址元信息（单独一份，和普通版不混）
+    meta_path = os.path.join(CFG, "订阅地址-无成人版.json")
+    meta = write_meta(meta_path, repos, multi_path="config/tvbox_clean_multi_cn.json")
+    print(f"  ✅ 无成人版订阅地址：config/订阅地址-无成人版.json")
+    print(f"     首选入口：{meta['primary']}")
     return len(obj["urls"])
 
 
