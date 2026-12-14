@@ -501,7 +501,6 @@
     "captured_at": "2026-12-14 19:40:03",
     "captured_from": "TVBox盒子 ADB(com.fongmi.android.tv) Config表",
     "origin_spider": "http://tv.laohu.cool/lh260315.jar;md5;f0da1869e7a46e57141d006aa70fe886",
-    "jar_md5": "f0da1869e7a46e57141d006aa70fe886",
-    "spider_note": "jar 走 gh-proxy，完全不依赖 WorkBuddy 应用"
+    "jar_md5": "f0da1869e7a46e57141d006aa70fe886"
   }
 }
