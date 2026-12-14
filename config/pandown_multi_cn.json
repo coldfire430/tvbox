@@ -1,0 +1,16 @@
+{
+  "urls": [
+    {
+      "name": "pandown自托管(jsDelivr)",
+      "url": "https://cdn.jsdelivr.net/gh/coldfire430/tvbox@main/config/pandown.json"
+    },
+    {
+      "name": "pandown自托管(gh-proxy)",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/coldfire430/tvbox/main/config/pandown.json"
+    },
+    {
+      "name": "pandown自托管(raw直连)",
+      "url": "https://raw.githubusercontent.com/coldfire430/tvbox/main/config/pandown.json"
+    }
+  ]
+}
