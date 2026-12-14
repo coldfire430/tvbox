@@ -1,0 +1,16 @@
+{
+  "urls": [
+    {
+      "name": "pandown·GitHub独立版(gh-proxy)",
+      "url": "https://cdn.jsdelivr.net/gh/coldfire430/tvbox@main/config/pandown_github.json"
+    },
+    {
+      "name": "pandown·GitHub独立版(raw)",
+      "url": "https://raw.githubusercontent.com/coldfire430/tvbox/main/config/pandown_github.json"
+    },
+    {
+      "name": "pandown·自建中转(主)",
+      "url": "https://tvbox-live-38229.app.workbuddy.host/pandown.json?sharecode=ZUIWBWEH4N"
+    }
+  ]
+}
