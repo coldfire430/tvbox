@@ -183,6 +183,10 @@ def probe_line(args):
 
     if status is None:
         return label, url, tier, False, ms, "连不上(超时/DNS/被墙)"
+    if status == 451:
+        # 平台内容审核拦截（如 Gitee 对含采集站 API 的配置判违规）。
+        # 这类是**确定性不可用**，和「我这边网络不通」不同，必须排除，否则盒子会一直踩。
+        return label, url, tier, False, ms, "内容被平台拦截(451)"
     if status != 200:
         return label, url, tier, False, ms, f"HTTP {status}"
     if not (text or "").strip():
@@ -239,14 +243,22 @@ def build_multi(lines, probe=None, keep_all=True):
     probe:  probe_all() 的结果，用来按实测延迟排序
     keep_all=True 时保留全部线路（测不通的也留）—— 冗余是这里的核心价值，
     我的网络和电视盒子的网络往往不同，盒子那边可能正好通我这边不通的线路。
+
+    例外：被平台内容审核拦截（451）的线路一律剔除。那不是网络问题，
+    换个网络环境也照样被拦，留着只会让播放器白白多试几次。
     """
     rank = {}
+    blocked = set()
     if probe:
         for i, row in enumerate(probe):
             rank[row[1]] = i
+            if "451" in (row[5] or ""):
+                blocked.add(row[1])
 
     urls = []
     for label, url, tier in lines:
+        if url in blocked:
+            continue
         if not keep_all and probe is not None:
             if not any(r[1] == url and r[3] for r in probe):
                 continue

@@ -247,16 +247,28 @@ def main():
         print("  推送降级配置 …")
         if commit_all("chore: 更新多仓降级配置"):
             pass
+        second_ok = True
         for key, repo in pushed.items():
             remote = "origin" if key == "github" else "gitee"
-            subprocess.run(
+            r = subprocess.run(
                 ["git", "push", remote, f"{opt['branch']}:{opt['branch']}"],
                 capture_output=True,
                 text=True,
                 encoding="utf-8",
                 errors="replace",
             )
-        print("  ✅ 已推送")
+            if r.returncode != 0:
+                second_ok = False
+                print(f"  ❌ {remote} 二次推送失败：{((r.stdout or '') + (r.stderr or '')).strip()[:300]}")
+        if second_ok:
+            print("  ✅ 已推送")
+
+    if not pushed:
+        print()
+        print("=" * 64)
+        print("  ❌ 没有一个后端推送成功 —— 下面的地址全都不可用，别填到盒子里")
+        print("=" * 64)
+        return
 
     print()
     print("=" * 64)
