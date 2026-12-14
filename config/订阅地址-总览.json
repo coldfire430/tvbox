@@ -1,0 +1,22 @@
+{
+  "primary": "https://tvbox-live-38229.app.workbuddy.host/pandown.json?sharecode=ZUIWBWEH4N",
+  "multi":   "https://tvbox-live-38229.app.workbuddy.host/pandown_multi.json?sharecode=ZUIWBWEH4N",
+  "independent": [
+    {"name": "pandown·独立版·jsDelivr", "url": "https://cdn.jsdelivr.net/gh/coldfire430/tvbox@main/config/pandown_github.json"},
+    {"name": "pandown·独立版·raw",      "url": "https://raw.githubusercontent.com/coldfire430/tvbox/main/config/pandown_github.json"},
+    {"name": "pandown·独立版·多线路",   "url": "https://cdn.jsdelivr.net/gh/coldfire430/tvbox@main/config/pandown_github_multi_cn.json"},
+    {"name": "pandown·副本·jsDelivr",   "url": "https://cdn.jsdelivr.net/gh/coldfire430/tvbox@main/config/pandown.json"},
+    {"name": "pandown·副本·多线路",     "url": "https://cdn.jsdelivr.net/gh/coldfire430/tvbox@main/config/pandown_multi_cn.json"}
+  ],
+  "other_source": [
+    {"name": "精选直连·全量",   "url": "https://cdn.jsdelivr.net/gh/coldfire430/tvbox@main/config/tvbox.json"},
+    {"name": "精选直连·多线路", "url": "https://cdn.jsdelivr.net/gh/coldfire430/tvbox@main/config/tvbox_multi_cn.json"},
+    {"name": "无成人版·全量",   "url": "https://cdn.jsdelivr.net/gh/coldfire430/tvbox@main/config/tvbox_clean.json"},
+    {"name": "无成人版·多线路", "url": "https://cdn.jsdelivr.net/gh/coldfire430/tvbox@main/config/tvbox_clean_multi_cn.json"}
+  ],
+  "tools": {
+    "status":  "https://tvbox-live-38229.app.workbuddy.host/?sharecode=ZUIWBWEH4N",
+    "health":  "https://tvbox-live-38229.app.workbuddy.host/health?sharecode=ZUIWBWEH4N",
+    "probe":   "https://tvbox-live-38229.app.workbuddy.host/probe?sharecode=ZUIWBWEH4N"
+  }
+}
