@@ -4,3 +4,5 @@ config/sources.json
 config/probe.json
 config/names.json
 config/线路测速.txt
+__pycache__/
+*.pyc
