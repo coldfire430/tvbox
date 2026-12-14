@@ -1,9 +1,9 @@
 {
-  "primary": "https://cdn.jsdelivr.net/gh/fanxy430/tvbox@main/config/tvbox_multi_cn.json",
+  "primary": "https://gitee.com/fanxy430/tvbox/raw/main/config/tvbox_multi_cn.json",
   "entries": [
     {
-      "name": "gitee·jsDelivr·主站",
-      "url": "https://cdn.jsdelivr.net/gh/fanxy430/tvbox@main/config/tvbox_multi_cn.json",
+      "name": "gitee·Gitee·raw",
+      "url": "https://gitee.com/fanxy430/tvbox/raw/main/config/tvbox_multi_cn.json",
       "tier": 0,
       "kind": "gitee"
     },
@@ -12,18 +12,6 @@
       "url": "https://cdn.jsdelivr.net/gh/coldfire430/tvbox@main/config/tvbox_multi_cn.json",
       "tier": 0,
       "kind": "github"
-    },
-    {
-      "name": "gitee·jsDelivr·Fastly",
-      "url": "https://fastly.jsdelivr.net/gh/fanxy430/tvbox@main/config/tvbox_multi_cn.json",
-      "tier": 1,
-      "kind": "gitee"
-    },
-    {
-      "name": "gitee·jsDelivr·Cloudflare",
-      "url": "https://testingcf.jsdelivr.net/gh/fanxy430/tvbox@main/config/tvbox_multi_cn.json",
-      "tier": 1,
-      "kind": "gitee"
     },
     {
       "name": "github·jsDelivr·Fastly",
@@ -38,34 +26,16 @@
       "kind": "github"
     },
     {
-      "name": "gitee·jsDelivr·Gcore",
-      "url": "https://gcore.jsdelivr.net/gh/fanxy430/tvbox@main/config/tvbox_multi_cn.json",
-      "tier": 2,
-      "kind": "gitee"
-    },
-    {
       "name": "github·jsDelivr·Gcore",
       "url": "https://gcore.jsdelivr.net/gh/coldfire430/tvbox@main/config/tvbox_multi_cn.json",
       "tier": 2,
       "kind": "github"
     },
     {
-      "name": "gitee·GitHub·直连",
-      "url": "https://raw.githubusercontent.com/fanxy430/tvbox/main/config/tvbox_multi_cn.json",
-      "tier": 3,
-      "kind": "gitee"
-    },
-    {
       "name": "github·GitHub·直连",
       "url": "https://raw.githubusercontent.com/coldfire430/tvbox/main/config/tvbox_multi_cn.json",
       "tier": 3,
       "kind": "github"
-    },
-    {
-      "name": "gitee·GitHub代理·gh-proxy",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/fanxy430/tvbox/main/config/tvbox_multi_cn.json",
-      "tier": 4,
-      "kind": "gitee"
     },
     {
       "name": "github·GitHub代理·gh-proxy",
@@ -75,14 +45,6 @@
     }
   ],
   "content_lines": [
-    {
-      "name": "gitee·Gitee·raw",
-      "url": "https://gitee.com/fanxy430/tvbox/raw/main/config/tvbox.json"
-    },
-    {
-      "name": "gitee·Gitee·raw(备用分支)",
-      "url": "https://gitee.com/fanxy430/tvbox/raw/master/config/tvbox.json"
-    },
     {
       "name": "github·GitHub·直连",
       "url": "https://raw.githubusercontent.com/coldfire430/tvbox/main/config/tvbox.json"
@@ -96,20 +58,20 @@
       "url": "https://ghproxy.net/https://raw.githubusercontent.com/coldfire430/tvbox/main/config/tvbox.json"
     },
     {
-      "name": "github·jsDelivr·主站",
-      "url": "https://cdn.jsdelivr.net/gh/coldfire430/tvbox@main/config/tvbox.json"
-    },
-    {
       "name": "github·jsDelivr·Fastly",
       "url": "https://fastly.jsdelivr.net/gh/coldfire430/tvbox@main/config/tvbox.json"
     },
     {
-      "name": "github·jsDelivr·Gcore",
-      "url": "https://gcore.jsdelivr.net/gh/coldfire430/tvbox@main/config/tvbox.json"
+      "name": "github·jsDelivr·主站",
+      "url": "https://cdn.jsdelivr.net/gh/coldfire430/tvbox@main/config/tvbox.json"
     },
     {
       "name": "github·jsDelivr·Cloudflare",
       "url": "https://testingcf.jsdelivr.net/gh/coldfire430/tvbox@main/config/tvbox.json"
+    },
+    {
+      "name": "github·jsDelivr·Gcore",
+      "url": "https://gcore.jsdelivr.net/gh/coldfire430/tvbox@main/config/tvbox.json"
     },
     {
       "name": "github·jsDelivr·国内CDN",
