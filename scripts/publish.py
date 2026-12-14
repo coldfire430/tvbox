@@ -100,6 +100,34 @@ def commit_all(msg):
     return True
 
 
+def sync_remote(remote_name, branch):
+    """
+    推送前先合并远端最新提交。
+
+    远端（Actions）每天也会提交，本机和它改的是同一批 config/ 文件，
+    直接 push 会报 "fetch first" 被拒；普通 rebase 也会因为同一文件冲突而卡住。
+
+    策略：用 `git merge -X ours` —— 冲突时**以本地为准**。
+    本机跑的是境内网络，排序依据是国内实测结果，比远端的境外视角更可信。
+    """
+    print(f"  同步远端 {remote_name}/{branch} …")
+    run(["git", "fetch", remote_name, branch], capture=True)
+    r = subprocess.run(
+        ["git", "merge", "-X", "ours", f"{remote_name}/{branch}", "-m", "chore: 合并远端更新（本地配置优先）"],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    if r.returncode != 0:
+        out = ((r.stdout or "") + (r.stderr or "")).strip()
+        print("  ⚠️ 合并失败，尝试中止后强推：", out[:200])
+        subprocess.run(["git", "merge", "--abort"], capture_output=True)
+        return False
+    print("  ✅ 已合并远端更新（冲突处保留本地版本）")
+    return True
+
+
 def push_to(remote_name, url, branch, dry=False):
     """把内容推到指定远端。返回是否成功。"""
     print()
@@ -130,6 +158,7 @@ def push_to(remote_name, url, branch, dry=False):
         return True
 
     commit_all("chore: 更新 TVBox 配置与流水线")
+    sync_remote(remote_name, branch)
 
     print("  推送中 …")
     r = subprocess.run(
