@@ -260,7 +260,9 @@ def main():
             if r.returncode != 0:
                 second_ok = False
                 print(f"  ❌ {remote} 二次推送失败：{((r.stdout or '') + (r.stderr or '')).strip()[:300]}")
-        if second_ok:
+        if not pushed:
+            print("  ⚠️ 没有已推送成功的后端，本次无二次推送")
+        elif second_ok:
             print("  ✅ 已推送")
 
     if not pushed:
