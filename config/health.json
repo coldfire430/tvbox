@@ -1,20 +1,50 @@
 {
-  "generated_at": "2026-12-14T01:08:02Z",
+  "generated_at": "2026-12-15T15:40:49Z",
   "note": "境外 runner 视角，仅供参考；主配置由本机（境内网络）发布",
-  "total": 28,
-  "alive": 28,
+  "total": 51,
+  "alive": 46,
   "dead": 0,
   "sites": [
     {
-      "name": "360资源站·直连",
-      "api": "https://360zyzz.com/api.php/provide/vod/",
+      "name": "辣椒资源·直连",
+      "api": "http://api.11bat.com/api.php/provide/vod/",
       "status": "alive",
       "playable": true
     },
     {
-      "name": "森林资源·直连",
-      "api": "https://slapibf.com/api.php/provide/vod/",
+      "name": "網頁版·直连",
+      "api": "http://150.109.94.44:1112/api.php/provide/vod/",
       "status": "alive",
+      "playable": true
+    },
+    {
+      "name": "影视资源站·直连",
+      "api": "http://bf.xoxowin86cisyap.com/api.php/provide/vod/",
+      "status": "alive",
+      "playable": false
+    },
+    {
+      "name": "非凡资源网·直连",
+      "api": "http://api.ffzyapi.com/api.php/provide/vod/",
+      "status": "alive",
+      "playable": false
+    },
+    {
+      "name": "影视综合站·直连",
+      "api": "http://jhysj.jiaheyy.top/api.php/provide/vod/",
+      "status": "alive",
+      "playable": true
+    },
+    {
+      "name": "360资源站·直连",
+      "api": "http://360zyzz.com/api.php/provide/vod/",
+      "status": "alive",
+      "playable": true
+    },
+    {
+      "name": "鲨鱼资源·直连",
+      "api": "http://shayuapi.com/api.php/provide/vod/",
+      "status": "unknown",
       "playable": null
     },
     {
@@ -24,50 +54,38 @@
       "playable": true
     },
     {
-      "name": "非凡资源网·直连",
-      "api": "https://api.ffzyapi.com/api.php/provide/vod/",
+      "name": "最大资源采集网·直连",
+      "api": "http://zuidazy.me/api.php/provide/vod/",
       "status": "alive",
       "playable": false
     },
     {
-      "name": "海外影院·直连",
-      "api": "https://lovedan.net/api.php/provide/vod/",
+      "name": "蛋蛋魔法影视·直连",
+      "api": "https://ddmf.net/api.php/provide/vod/",
       "status": "alive",
       "playable": null
-    },
-    {
-      "name": "暴风资源·直连",
-      "api": "https://bfzy2.tv/api.php/provide/vod/",
-      "status": "alive",
-      "playable": false
     },
     {
       "name": "杏吧资源站·直连",
-      "api": "https://xingba222.com/api.php/provide/vod/",
+      "api": "https://json.xingba222.com/api.php/provide/vod/",
       "status": "alive",
       "playable": null
     },
     {
-      "name": "影视资源站·直连",
-      "api": "https://api.wujinapi.com/api.php/provide/vod/",
+      "name": "百度资源·直连",
+      "api": "http://api.apibdzy.com/api.php/provide/vod/",
       "status": "alive",
       "playable": false
     },
     {
-      "name": "最大资源采集网·直连",
-      "api": "https://api.zuidapi.com/api.php/provide/vod/",
+      "name": "影视资源站(wujinapi)·直连",
+      "api": "https://api.wujinapi.com/api.php/provide/vod/",
       "status": "alive",
-      "playable": false
+      "playable": null
     },
     {
       "name": "魔都资源网·直连",
-      "api": "https://www.mdzyapi.com/api.php/provide/vod/",
-      "status": "alive",
-      "playable": null
-    },
-    {
-      "name": "麒麟影视·直连",
-      "api": "https://www.qlys.cc/api.php/provide/vod/",
+      "api": "https://caiji.moduapi.cc/api.php/provide/vod/",
       "status": "alive",
       "playable": null
     },
@@ -75,47 +93,65 @@
       "name": "大众资源·直连",
       "api": "https://cdn.dzzyapi.com/api.php/provide/vod/",
       "status": "alive",
-      "playable": true
-    },
-    {
-      "name": "百度资源·直连",
-      "api": "https://api.apibdzy.com/api.php/provide/vod/",
-      "status": "alive",
-      "playable": false
+      "playable": null
     },
     {
       "name": "国产自拍区·直连",
-      "api": "https://apidanaizi.com/api.php/provide/vod/",
+      "api": "https://heiliaozyapi.com/api.php/provide/vod/",
+      "status": "unknown",
+      "playable": null
+    },
+    {
+      "name": "番号资源站·直连",
+      "api": "http://fhapi9.com/api.php/provide/vod/",
       "status": "alive",
       "playable": true
+    },
+    {
+      "name": "国产自拍区(apidanaizi)·直连",
+      "api": "https://apidanaizi.com/api.php/provide/vod/",
+      "status": "alive",
+      "playable": null
     },
     {
       "name": "搜AV资源网·直连",
       "api": "https://api.souavzy.vip/api.php/provide/vod/",
       "status": "alive",
-      "playable": false
+      "playable": null
+    },
+    {
+      "name": "番茄资源·直连",
+      "api": "https://fqzy.me//api.php/provide/vod/",
+      "status": "alive",
+      "playable": null
+    },
+    {
+      "name": "新极品资源站·直连",
+      "api": "https://jipinvip.com/api.php/provide/vod/",
+      "status": "unknown",
+      "playable": null
+    },
+    {
+      "name": "精品x资源采集·直连",
+      "api": "http://www.jingpinx.com/api.php/provide/vod/",
+      "status": "alive",
+      "playable": true
     },
     {
       "name": "玉兔资源网·直连",
       "api": "https://apiyutu.com/api.php/provide/vod/",
       "status": "alive",
-      "playable": true
+      "playable": null
     },
     {
-      "name": "国产自拍区(ddapi)·直连",
-      "api": "https://api.ddapi.cc/api.php/provide/vod/",
-      "status": "alive",
-      "playable": true
+      "name": "免费短视频分享大全·直连",
+      "api": "https://bhziyuan.com/api.php/provide/vod/",
+      "status": "unknown",
+      "playable": null
     },
     {
       "name": "国产自拍区(heiapi)·直连",
       "api": "https://api.heiapi.cc/api.php/provide/vod/",
-      "status": "alive",
-      "playable": true
-    },
-    {
-      "name": "国产自拍区(heiliaozyapi)·直连",
-      "api": "https://www.heiliaozyapi.com/api.php/provide/vod/",
       "status": "alive",
       "playable": null
     },
@@ -126,28 +162,64 @@
       "playable": null
     },
     {
-      "name": "火速资源站·直连",
-      "api": "https://api.huosuapi.cc/api.php/provide/vod/",
+      "name": "影视综合站(cmsyun2)·直连",
+      "api": "http://cmsyun2.qijiyun.vip/api.php/provide/vod/",
       "status": "alive",
       "playable": true
     },
     {
-      "name": "太乙电影·直连",
-      "api": "https://ww96.taiee.xyz/api.php/provide/vod/",
+      "name": "CK资源采集网·直连",
+      "api": "https://ckzy.me/api.php/provide/vod/",
       "status": "alive",
       "playable": null
     },
     {
-      "name": "红牛资源·转码",
-      "api": "https://www.hongniuzy2.com/api.php/provide/vod/",
+      "name": "火速资源站·直连",
+      "api": "https://api.huosuapi.cc/api.php/provide/vod/",
       "status": "alive",
+      "playable": null
+    },
+    {
+      "name": "量子资源网·转码",
+      "api": "http://lzizy.net/api.php/provide/vod/",
+      "status": "alive",
+      "playable": false
+    },
+    {
+      "name": "稀饭影视 XIFANYS·转码",
+      "api": "https://xifanys.com/api.php/provide/vod/",
+      "status": "alive",
+      "playable": null
+    },
+    {
+      "name": "如意资源网·转码",
+      "api": "https://cj.rytvapi.com/api.php/provide/vod/",
+      "status": "alive",
+      "playable": null
+    },
+    {
+      "name": "森林资源·转码",
+      "api": "https://slapibf.com/api.php/provide/vod/",
+      "status": "alive",
+      "playable": null
+    },
+    {
+      "name": "影视资源站(zitv)·转码",
+      "api": "http://www.zitv.cc/api.php/provide/vod/",
+      "status": "unknown",
       "playable": null
     },
     {
       "name": "光速资源站·转码",
       "api": "https://api.guangsuapi.com/api.php/provide/vod/",
       "status": "alive",
-      "playable": false
+      "playable": null
+    },
+    {
+      "name": "金鹰资源采集网·转码",
+      "api": "https://jyzyapi.com/api.php/provide/vod/",
+      "status": "alive",
+      "playable": null
     },
     {
       "name": "速播资源·转码",
@@ -156,10 +228,16 @@
       "playable": null
     },
     {
+      "name": "红牛资源·转码",
+      "api": "https://www.hongniuzy3.com/api.php/provide/vod/",
+      "status": "alive",
+      "playable": null
+    },
+    {
       "name": "豪华资源·转码",
       "api": "https://hhzyapi.com/api.php/provide/vod/",
       "status": "alive",
-      "playable": false
+      "playable": null
     },
     {
       "name": "影视资源站(huyaapi)·转码",
@@ -168,10 +246,70 @@
       "playable": null
     },
     {
+      "name": "极速资源·转码",
+      "api": "https://jisuzy.com/api.php/provide/vod/",
+      "status": "alive",
+      "playable": null
+    },
+    {
+      "name": "樱花资源·转码",
+      "api": "https://yhzy.cc/api.php/provide/vod/",
+      "status": "alive",
+      "playable": null
+    },
+    {
+      "name": "电影天堂资源·转码",
+      "api": "https://api.dyttcj.com/api.php/provide/vod/",
+      "status": "alive",
+      "playable": null
+    },
+    {
       "name": "影视资源站(ukuapi88)·转码",
       "api": "https://api.ukuapi88.com/api.php/provide/vod/",
       "status": "alive",
-      "playable": false
+      "playable": null
+    },
+    {
+      "name": "猫眼资源站·转码",
+      "api": "https://maoyanzy.com/api.php/provide/vod/",
+      "status": "alive",
+      "playable": null
+    },
+    {
+      "name": "母鸡资源站·转码",
+      "api": "https://mujiziyuan00.com/api.php/provide/vod/",
+      "status": "alive",
+      "playable": null
+    },
+    {
+      "name": "麒麟影视·转码",
+      "api": "https://qlys.cc/api.php/provide/vod/",
+      "status": "alive",
+      "playable": null
+    },
+    {
+      "name": "HG影视·转码",
+      "api": "https://hong.hgyx.vip/api.php/provide/vod/",
+      "status": "alive",
+      "playable": null
+    },
+    {
+      "name": "桃花资源采集·转码",
+      "api": "https://thzy1.me/api.php/provide/vod/",
+      "status": "alive",
+      "playable": null
+    },
+    {
+      "name": "国产自拍区(ddapi)·转码",
+      "api": "https://api.ddapi.cc/api.php/provide/vod/",
+      "status": "alive",
+      "playable": null
+    },
+    {
+      "name": "太乙电影·转码",
+      "api": "https://ww96.taiee.xyz/api.php/provide/vod/",
+      "status": "alive",
+      "playable": null
     }
   ]
 }
