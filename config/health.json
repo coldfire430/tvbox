@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-15T15:40:49Z",
+  "generated_at": "2026-12-16T09:38:42Z",
   "note": "境外 runner 视角，仅供参考；主配置由本机（境内网络）发布",
   "total": 51,
-  "alive": 46,
+  "alive": 48,
   "dead": 0,
   "sites": [
     {
@@ -98,7 +98,7 @@
     {
       "name": "国产自拍区·直连",
       "api": "https://heiliaozyapi.com/api.php/provide/vod/",
-      "status": "unknown",
+      "status": "alive",
       "playable": null
     },
     {
@@ -128,7 +128,7 @@
     {
       "name": "新极品资源站·直连",
       "api": "https://jipinvip.com/api.php/provide/vod/",
-      "status": "unknown",
+      "status": "alive",
       "playable": null
     },
     {
@@ -146,7 +146,7 @@
     {
       "name": "免费短视频分享大全·直连",
       "api": "https://bhziyuan.com/api.php/provide/vod/",
-      "status": "unknown",
+      "status": "alive",
       "playable": null
     },
     {
@@ -290,7 +290,7 @@
     {
       "name": "HG影视·转码",
       "api": "https://hong.hgyx.vip/api.php/provide/vod/",
-      "status": "alive",
+      "status": "unknown",
       "playable": null
     },
     {
