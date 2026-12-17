@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-16T09:38:42Z",
+  "generated_at": "2026-12-17T01:57:48Z",
   "note": "境外 runner 视角，仅供参考；主配置由本机（境内网络）发布",
   "total": 51,
-  "alive": 48,
+  "alive": 44,
   "dead": 0,
   "sites": [
     {
@@ -32,8 +32,8 @@
     {
       "name": "影视综合站·直连",
       "api": "http://jhysj.jiaheyy.top/api.php/provide/vod/",
-      "status": "alive",
-      "playable": true
+      "status": "unknown",
+      "playable": null
     },
     {
       "name": "360资源站·直连",
@@ -62,7 +62,7 @@
     {
       "name": "蛋蛋魔法影视·直连",
       "api": "https://ddmf.net/api.php/provide/vod/",
-      "status": "alive",
+      "status": "unknown",
       "playable": null
     },
     {
@@ -140,7 +140,7 @@
     {
       "name": "玉兔资源网·直连",
       "api": "https://apiyutu.com/api.php/provide/vod/",
-      "status": "alive",
+      "status": "unknown",
       "playable": null
     },
     {
@@ -188,7 +188,7 @@
     {
       "name": "稀饭影视 XIFANYS·转码",
       "api": "https://xifanys.com/api.php/provide/vod/",
-      "status": "alive",
+      "status": "unknown",
       "playable": null
     },
     {
