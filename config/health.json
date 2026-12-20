@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-19T01:07:54Z",
+  "generated_at": "2026-12-20T00:01:27Z",
   "note": "境外 runner 视角，仅供参考；主配置由本机（境内网络）发布",
   "total": 51,
-  "alive": 40,
+  "alive": 45,
   "dead": 0,
   "sites": [
     {
       "name": "辣椒资源·直连",
       "api": "http://api.11bat.com/api.php/provide/vod/",
       "status": "alive",
-      "playable": true
+      "playable": false
     },
     {
       "name": "網頁版·直连",
@@ -32,8 +32,8 @@
     {
       "name": "影视综合站·直连",
       "api": "http://jhysj.jiaheyy.top/api.php/provide/vod/",
-      "status": "unknown",
-      "playable": null
+      "status": "alive",
+      "playable": true
     },
     {
       "name": "360资源站·直连",
@@ -56,13 +56,13 @@
     {
       "name": "最大资源采集网·直连",
       "api": "http://zuidazy.me/api.php/provide/vod/",
-      "status": "unknown",
-      "playable": null
+      "status": "alive",
+      "playable": false
     },
     {
       "name": "蛋蛋魔法影视·直连",
       "api": "https://ddmf.net/api.php/provide/vod/",
-      "status": "unknown",
+      "status": "alive",
       "playable": null
     },
     {
@@ -164,8 +164,8 @@
     {
       "name": "影视综合站(cmsyun2)·直连",
       "api": "http://cmsyun2.qijiyun.vip/api.php/provide/vod/",
-      "status": "unknown",
-      "playable": null
+      "status": "alive",
+      "playable": true
     },
     {
       "name": "CK资源采集网·直连",
@@ -188,7 +188,7 @@
     {
       "name": "稀饭影视 XIFANYS·转码",
       "api": "https://xifanys.com/api.php/provide/vod/",
-      "status": "unknown",
+      "status": "alive",
       "playable": null
     },
     {
