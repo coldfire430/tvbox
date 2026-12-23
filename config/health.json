@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-22T02:53:59Z",
+  "generated_at": "2026-12-23T01:38:20Z",
   "note": "境外 runner 视角，仅供参考；主配置由本机（境内网络）发布",
   "total": 51,
-  "alive": 43,
+  "alive": 44,
   "dead": 0,
   "sites": [
     {
@@ -32,8 +32,8 @@
     {
       "name": "影视综合站·直连",
       "api": "http://jhysj.jiaheyy.top/api.php/provide/vod/",
-      "status": "unknown",
-      "playable": null
+      "status": "alive",
+      "playable": true
     },
     {
       "name": "360资源站·直连",
