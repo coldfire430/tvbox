@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T01:38:20Z",
+  "generated_at": "2026-12-24T01:45:19Z",
   "note": "境外 runner 视角，仅供参考；主配置由本机（境内网络）发布",
   "total": 51,
   "alive": 44,
@@ -62,13 +62,13 @@
     {
       "name": "蛋蛋魔法影视·直连",
       "api": "https://ddmf.net/api.php/provide/vod/",
-      "status": "unknown",
+      "status": "alive",
       "playable": null
     },
     {
       "name": "杏吧资源站·直连",
       "api": "https://json.xingba222.com/api.php/provide/vod/",
-      "status": "alive",
+      "status": "unknown",
       "playable": null
     },
     {
@@ -128,7 +128,7 @@
     {
       "name": "新极品资源站·直连",
       "api": "https://jipinvip.com/api.php/provide/vod/",
-      "status": "alive",
+      "status": "unknown",
       "playable": null
     },
     {
@@ -194,7 +194,7 @@
     {
       "name": "如意资源网·转码",
       "api": "https://cj.rytvapi.com/api.php/provide/vod/",
-      "status": "unknown",
+      "status": "alive",
       "playable": null
     },
     {
