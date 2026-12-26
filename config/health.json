@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T01:45:22Z",
+  "generated_at": "2026-12-26T01:39:26Z",
   "note": "境外 runner 视角，仅供参考；主配置由本机（境内网络）发布",
   "total": 51,
   "alive": 44,
@@ -57,7 +57,7 @@
       "name": "最大资源采集网·直连",
       "api": "http://zuidazy.me/api.php/provide/vod/",
       "status": "alive",
-      "playable": false
+      "playable": true
     },
     {
       "name": "蛋蛋魔法影视·直连",
@@ -188,13 +188,13 @@
     {
       "name": "稀饭影视 XIFANYS·转码",
       "api": "https://xifanys.com/api.php/provide/vod/",
-      "status": "alive",
+      "status": "unknown",
       "playable": null
     },
     {
       "name": "如意资源网·转码",
       "api": "https://cj.rytvapi.com/api.php/provide/vod/",
-      "status": "unknown",
+      "status": "alive",
       "playable": null
     },
     {
