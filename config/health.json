@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-26T01:39:26Z",
+  "generated_at": "2026-12-27T01:05:39Z",
   "note": "境外 runner 视角，仅供参考；主配置由本机（境内网络）发布",
   "total": 51,
-  "alive": 44,
+  "alive": 43,
   "dead": 0,
   "sites": [
     {
@@ -146,7 +146,7 @@
     {
       "name": "免费短视频分享大全·直连",
       "api": "https://bhziyuan.com/api.php/provide/vod/",
-      "status": "alive",
+      "status": "unknown",
       "playable": null
     },
     {
@@ -165,7 +165,7 @@
       "name": "影视综合站(cmsyun2)·直连",
       "api": "http://cmsyun2.qijiyun.vip/api.php/provide/vod/",
       "status": "alive",
-      "playable": false
+      "playable": true
     },
     {
       "name": "CK资源采集网·直连",
@@ -188,13 +188,13 @@
     {
       "name": "稀饭影视 XIFANYS·转码",
       "api": "https://xifanys.com/api.php/provide/vod/",
-      "status": "unknown",
+      "status": "alive",
       "playable": null
     },
     {
       "name": "如意资源网·转码",
       "api": "https://cj.rytvapi.com/api.php/provide/vod/",
-      "status": "alive",
+      "status": "unknown",
       "playable": null
     },
     {
