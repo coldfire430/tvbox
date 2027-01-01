@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T02:01:31Z",
+  "generated_at": "2027-01-01T02:06:13Z",
   "note": "境外 runner 视角，仅供参考；主配置由本机（境内网络）发布",
   "total": 51,
   "alive": 41,
@@ -51,7 +51,7 @@
       "name": "155资源站·直连",
       "api": "https://155api.com/api.php/provide/vod/",
       "status": "alive",
-      "playable": null
+      "playable": true
     },
     {
       "name": "最大资源采集网·直连",
@@ -74,8 +74,8 @@
     {
       "name": "百度资源·直连",
       "api": "http://api.apibdzy.com/api.php/provide/vod/",
-      "status": "alive",
-      "playable": false
+      "status": "unknown",
+      "playable": null
     },
     {
       "name": "影视资源站(wujinapi)·直连",
@@ -188,7 +188,7 @@
     {
       "name": "稀饭影视 XIFANYS·转码",
       "api": "https://xifanys.com/api.php/provide/vod/",
-      "status": "unknown",
+      "status": "alive",
       "playable": null
     },
     {
