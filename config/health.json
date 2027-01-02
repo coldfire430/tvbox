@@ -1,8 +1,8 @@
 {
-  "generated_at": "2027-01-01T02:06:13Z",
+  "generated_at": "2027-01-02T02:14:28Z",
   "note": "境外 runner 视角，仅供参考；主配置由本机（境内网络）发布",
   "total": 51,
-  "alive": 41,
+  "alive": 43,
   "dead": 0,
   "sites": [
     {
@@ -74,8 +74,8 @@
     {
       "name": "百度资源·直连",
       "api": "http://api.apibdzy.com/api.php/provide/vod/",
-      "status": "unknown",
-      "playable": null
+      "status": "alive",
+      "playable": false
     },
     {
       "name": "影视资源站(wujinapi)·直连",
@@ -146,7 +146,7 @@
     {
       "name": "免费短视频分享大全·直连",
       "api": "https://bhziyuan.com/api.php/provide/vod/",
-      "status": "unknown",
+      "status": "alive",
       "playable": null
     },
     {
